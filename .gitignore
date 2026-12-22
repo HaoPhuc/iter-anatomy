@@ -1,0 +1,5 @@
+out/
+private/
+node_modules/
+*.log
+*.tmp
