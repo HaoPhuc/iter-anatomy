@@ -55,6 +55,7 @@
 
   function build(THREE, paint) {
     const K = root.TokamakKit(THREE), { DEG, V, seq, merge, offset, resample, cutAt, shell, arc, box2, prism, dring, bar, box, rod } = K;
+    let unitOpen;
     const rootGroup = new THREE.Group(), pieces = [], T10 = Math.tan(10 * DEG), O = V(0, 0, 0);
     const norm = (a) => ((a + 540) % 360) - 180;
     const inWedge = (a, m = 0) => { const x = norm(a); return x > D.open.from + m && x < D.open.to - m; };
@@ -336,6 +337,7 @@
       const line = face(V0.outer, len, V0.blocks + 1, 1).map((q) => ({ ...q, p: q.p.clone().addScaledVector(q.n, -x1) }));
       // X × Y = Z: with the normal as X and the tangent as Z, Y is -y in the machine frame.
       const place = (i, ex = 0) => { const q = line[i], t = line[i + 1].p.clone().sub(q.p).normalize(), n = q.n.clone().addScaledVector(t, -q.n.dot(t)).normalize(); return new THREE.Matrix4().makeBasis(n, V(0, 0, 0).crossVectors(t, n), t).setPosition(q.p); };
+      unitOpen = [line[36].p, line[68].p]; // the camera frames this stretch: tape, tube, copper and tungsten end one after the other
       const all = seq(V0.blocks, (i) => place(i)), OPEN = 60, HALF = all.slice(0, OPEN), FULL = all.slice(OPEN), segL = V0.block + V0.gap;
       // Which half stays: the one away from the camera, at -y in the machine frame.
       const flip = V(0, 1, 0).applyMatrix4(new THREE.Matrix4().extractRotation(all[0])).y < 0, mir = (s) => (flip ? new THREE.Shape([...s.getPoints(20)].map((q) => new THREE.Vector2(q.x, -q.y))) : s);
@@ -418,7 +420,7 @@
     }
 
     K.clean(rootGroup);
-    const unit = { part: 'divertor', count: V0.rows, home: 11, az: 118, el: 16, note: 'outer target, seen along the torus', subs: ['Tungsten monoblocks', 'Copper interlayer', 'Cooling tube', 'Swirl tape'], only: ['Copper interlayer', 'Cooling tube', 'Swirl tape'] };
+    const unit = { part: 'divertor', count: V0.rows, home: 11, az: 118, el: 16, note: 'outer target, seen along the torus', open: unitOpen, subs: ['Tungsten monoblocks', 'Copper interlayer', 'Cooling tube', 'Swirl tape'], only: ['Copper interlayer', 'Cooling tube', 'Swirl tape'] };
     return { root: rootGroup, pieces, angleOf, unit };
   }
   root.MachineGeometry = { build, D };

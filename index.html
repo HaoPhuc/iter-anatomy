@@ -580,7 +580,7 @@ function plasmaMaterial() {
       alpha *= 1.0 - smoothstep(0.6 + intensity, 1.1 + intensity, length(dotXY));
       c = vec3(0.90, 0.94, 1.0);
     }
-    if (hologram) c *= vec3(1.35, 0.69, 0.65);
+    if (hologram) { c *= vec3(1.35, 0.69, 0.65); alpha = 1.0 - (1.0 - alpha) * 0.4; }
     if (uLit > 0.2) c = mix(c, uLitC, uLit > 0.4 ? 0.55 : 0.30);
     else alpha *= 1.0 - uFocus;
     gl_FragColor = vec4(c, alpha);
@@ -899,8 +899,17 @@ function bounds(list,at=goal){
  }
  return out;
 }
+// A whole unit is 2 m long and 28 mm wide: frame the stretch where its layers end one after the other.
+function openBounds(){
+ const pc=iso.focus,{right,up,dir}=basis(goal.az,goal.el),o=pieceGoal(pc),out=new THREE.Box3(),q=new V3();
+ for(const p of UNIT.open){
+  q.copy(p).applyAxisAngle(new V3(0,0,1),dev.angleOf(iso.unit-1)*DEG).add(o).applyMatrix4(pc.parent.matrixWorld);
+  out.expandByPoint(q.set(q.dot(right),q.dot(up),q.dot(dir)));
+ }
+ return out.expandByScalar(.03);
+}
 function frameParts(list,pad){
- const {right,up,dir}=basis(goal.az,goal.el),b=bounds(list),ins=insets();
+ const {right,up,dir}=basis(goal.az,goal.el),b=iso.unit?openBounds():bounds(list),ins=insets();
  const size=b.getSize(new V3()),c=b.getCenter(new V3());
  if(b.isEmpty())return;
  goal.zoom=clamp(2*fit.half/(pad*Math.max(size.x/Math.max(W-4,40),size.y/Math.max(H-ins.t-ins.b,40))*H),ZMIN,ZMAX);
@@ -1225,7 +1234,7 @@ function setTheme(name, o = {}) {
   U.uBlue.value = blueprint ? 1 : 0; U.uGrey.value = greyscale ? 1 : 0; U.uHolo.value = holo ? 1 : 0;
   U.uLight.value.set(...t.light).normalize();
   post.uniforms.uInkAlpha.value = t.inkAlpha;
-  if (plasmaMesh) plasmaMesh.userData.colorMat.blending = holo ? THREE.AdditiveBlending : THREE.NormalBlending;
+  if (plasmaMesh) plasmaMesh.renderOrder = holo ? 1 : 0; // Hologram: over the added-up light of the solids, which would wash the glow out
   for (const m of colorMats.values()) {
     const tone = m.userData.tone, glass = tone === 'glass';
     m.uniforms.uColor.value.copy(toneColorFor(tone, name));
