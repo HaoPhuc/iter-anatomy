@@ -29,7 +29,9 @@ A.setUnit(22);A.keep('Swirl tape');await settle();
 const url=A.linkOf();
 A.endInspect();await settle();A.applyLink(url);await settle();
 ok(A.iso.unit===22&&A.iso.focus===cas&&A.iso.pins.includes('Swirl tape'),'URL restores cassette, PFU and sheet');
-ok(inside(A.screenRectOf('divertor'),freeRect()),'PFU stays above controls');
+// The view frames the opened stretch, not the whole 2 m unit: every layer must be there to click.
+{const f=freeRect(),got=new Set();for(let y=f.top;y<f.bottom;y+=5)for(let x=f.left;x<f.right;x+=4){const h=A.pickAt(x,y);if(h)got.add(h.sub)}
+ok(['Tungsten monoblocks','Copper interlayer','Cooling tube','Swirl tape'].every(s=>got.has(s)),'the PFU view shows all four layers ('+[...got].join(', ')+')');}
 A.back();await settle();
 ok(!A.iso.unit&&A.iso.focus===cas,'Esc leaves the PFU at the selected cassette');
 A.setApart(true);A.setStep(1);A.setGhost(false);A.setSpread(1.2);A.keep('Tungsten monoblocks');await settle();

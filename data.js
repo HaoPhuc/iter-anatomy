@@ -4,7 +4,7 @@
 (function (root) {
   const FDR = 'https://www.fusion.qst.go.jp/ITER/FDR/PDD/', IO = 'ITER Organization', read = '2026-12-22';
   const src = [
-    ['S1', 'Handbook 6.1', 'ITER Engineering Basis Handbook, vol. 2, ch. 6.1: Magnet systems', IO, 'https://www.iter.org/sites/default/files/media/2026-08/ch6.1_vol2_fully_assembled_emi_2.pdf', '2026-08', 'Magnets as built: pp. 6–8 TF coils and supports, 11–12 PF coils, 13–17 central solenoid, 17–18 correction coils, 21–25 feeders, 29–33 in-vessel coils.'],
+    ['S1', 'Handbook 6.1', 'ITER Engineering Basis Handbook, vol. 2, ch. 6.1: Magnet systems', 'EUROfusion consortium, G. Federici (ed.)', 'https://www.iter.org/sites/default/files/media/2026-08/ch6.1_vol2_fully_assembled_emi_2.pdf', '2026-08', 'Magnets as built: pp. 6–8 TF coils and supports, 11–12 PF coils, 13–17 central solenoid, 17–18 correction coils, 21–25 feeders, 29–33 in-vessel coils.'],
     ['S2', 'FDR 2.1 magnets', 'Plant Description Document, ch. 2.1: Magnets', 'ITER Joint Central Team', FDR + 'PDD_2_01_Magnets.pdf', '2001-07', '2001 design. Conductor currents, turns and jacket sizes (tables 2.1.1 and 2.1.3), coil sections and support sketches.'],
     ['S3', 'iter.org magnets', 'Magnets', IO, 'https://www.iter.org/machine/magnets', 'Undated page', 'Headline sizes, masses, energies and peak fields of all magnets.'],
     ['S4', 'Magnet lessons', 'Large Magnet Structures for Fusion Technology: Lessons from ITER', 'N. Mitchell, arXiv', 'https://arxiv.org/pdf/2608.27230', '2026', 'Radial plate size and the tie plates of the central solenoid.'],
@@ -29,9 +29,9 @@
     ['S23', 'Outer target prototype', 'Outer vertical target prototype, paper 3283', 'Fukuda et al., QST, IAEA FEC', 'https://conferences.iaea.org/event/392/papers/35981/files/13663-Manuscript_FEC2025_3283_Fukuda_r0.pdf', '2025', 'Cooling tube, swirl tape diameter, block gap and support legs.'],
     ['S24', 'Tungsten qualification', 'Full-tungsten divertor qualification', 'JAEA, Plasma Conference', 'https://www.jspf.or.jp/PLASMA2014/PLACON2014/pdf/S6-5.pdf', '2014', 'Tube diameters 15 and 12 mm and the copper interlayer.'],
     ['S25', 'iter.org divertor', 'Divertor', IO, 'https://www.iter.org/machine/divertor', 'Undated page', 'Role, cassette parts, heat flux and mass.'],
-    ['S26', 'Handbook 4', 'ITER Engineering Basis Handbook, vol. 1, ch. 4: Role and distinctive features', IO, 'https://www.iter.org/sites/default/files/media/2026-01/vol.1_ch.04_role_and_distinctive_feature_dv4qgd_v2_0.pdf', '2026-01', 'Goals and phases on pp. 23–24, plasma values in table 4.5, heating in table 4.9, pumping on p. 59.'],
+    ['S26', 'Handbook 4', 'ITER Engineering Basis Handbook, vol. 1, ch. 4: Role and distinctive features', 'EUROfusion consortium, G. Federici (ed.)', 'https://www.iter.org/sites/default/files/media/2026-01/vol.1_ch.04_role_and_distinctive_feature_dv4qgd_v2_0.pdf', '2026-01', 'Goals and phases on pp. 23–24, plasma values in table 4.5, heating in table 4.9, pumping on p. 59.'],
     ['S27', 'Swirl tape model', 'Divertor cooling model with a swirl tape', 'S. El-Morshedy and A. Hassanein, Fusion Engineering and Design', 'https://engineering.purdue.edu/CMUXE/Publications/AH/FED09-AH.pdf', '2009', 'Tape thickness 1 mm and twist ratio 2 as model inputs. Not a drawing of the ITER tape.'],
-    ['S28', 'Handbook 7.1', 'ITER Engineering Basis Handbook, vol. 1, ch. 7.1: Design evolution', IO, 'https://www.iter.org/sites/default/files/media/2026-05/ch7.1_combined_files.pdf', '2026-05', 'Changes since 2001 on p. 40 (lower ports, supports, bellows, cryostat shield) and the 2024 baseline on pp. 58–62.'],
+    ['S28', 'Handbook 7.1', 'ITER Engineering Basis Handbook, vol. 1, ch. 7.1: Design evolution', 'EUROfusion consortium, G. Federici (ed.)', 'https://www.iter.org/sites/default/files/media/2026-05/ch7.1_combined_files.pdf', '2026-05', 'Changes since 2001 on p. 40 (lower ports, supports, bellows, cryostat shield) and the 2024 baseline on pp. 58–62.'],
     ['S29', 'New baseline plan', 'New ITER baseline research plan', 'ITER Organization, IAEA', 'https://conferences.iaea.org/event/381/contributions/32158/attachments/18229/30839/%5BIAEA%20LPO2024%5D%20New%20ITER%20baseline%20research%20plan_IDM_SHKIM.pdf', '2024-10', 'Heating power and launchers in each operating phase.'],
     ['S30', 'iter.org heating', 'External heating systems', IO, 'https://www.iter.org/machine/supporting-systems/external-heating-systems', 'Undated page', 'Beam energy, beam power and gyrotron units.'],
     ['S31', 'FDR 2.7 pumping', 'Plant Description Document, ch. 2.7: Vacuum pumping and fuelling', 'ITER Joint Central Team', FDR + 'PDD_2_07_VPF.pdf', '2001-07', '2001 design. Torus cryopumps at divertor level.'],
@@ -61,7 +61,7 @@
 
   part('blanket', 'Blanket', 'inside', 440, '#6b7f95', 'The blanket lines the vessel. It takes the heat of the plasma and stops most neutrons before they reach the vessel and the magnets.', [
     ['Modules', '440', ['S19', 'S26']], ['Rows', '18: 1–6 inboard, 7–10 top, 11–18 outboard', 'S17'], ['Covered area', 'About 600 m²', 'S19'], ['Module size', 'About 1 × 1.5 m', 'S19'], ['Module mass', 'Up to 4.6 t', 'S19'],
-    ['Heat to remove', 'Up to 736 MW', ['S19', 'S26']], ['Cooling water', '4 MPa, 70 °C', 'S19'], ['First-wall line', 'Read off a 2001 figure', [ph, 'S5']], ['Modules per row, current design', null, u],
+    ['Heat to remove', 'Up to 736 MW', ['S19', 'S17']], ['Cooling water', '4 MPa, 70 °C', 'S19'], ['First-wall line', 'Read off a 2001 figure', [ph, 'S5']], ['Modules per row, current design', null, u],
   ], 'The 2024 baseline changed the first-wall armour from beryllium to tungsten. Splitting the traced wall into 6, 4 and 8 rows gives heights near the published 0.85 to 1.24 m.', 'photo', '440 modules are in the machine. 434 are drawn in nine groups, because the number of modules in each row is not public.');
   sheet('blanket', 'First-wall panels', [['Armour', 'Tungsten', ['S26', 'S28']], ['Heat sink', 'Copper alloy, CuCrZr', 'S26'], ['Thickness, 2001', '81 mm', 'S18'], ['Shaping and fingers', 'Omitted', a]], 'Each panel can be taken off its shield block. The real panels are shaped so that no edge faces the plasma directly.');
   sheet('blanket', 'Shield blocks', [['Material', 'Steel, 316L(N)-IG', ['S18', 'S26']], ['Module depth, 2001', '450 mm', 'S18'], ['Depth drawn', '450 mm; 360 mm outboard; 200 mm in row 11', a], ['Toroidal width drawn', '20° inboard, 10° outboard', 'S18'], ['Water channels', 'Omitted', a]], 'The angular widths follow the 2001 layout. Rows 14 and 15 sit between the equatorial ports. The real blocks have cut-outs for the in-vessel coils. Here the outboard blocks are thinner instead.');
@@ -95,7 +95,7 @@
   sheet('vessel', 'Outer shell', [['Plate, 2001', '60 mm', 'S12'], ['Material, 2001', 'Steel, 316L(N)-IG', 'S12'], ['Total wall, 2001', '0.34 m inboard, 0.75 m outboard', 'S12']], 'The straight inboard wall starts 3.23 m from the machine axis.');
   sheet('vessel', 'Inner shell', [['Plate, 2001', '60 mm', 'S12'], ['Ribs between shells, 2001', '40 mm, omitted', 'S12']], 'Rails and fixings for the blanket and divertor are not drawn.');
   sheet('vessel', 'In-wall shielding', [['Blocks', 'About 9,000', 'S11'], ['Filled space', 'About 55 %', 'S11'], ['Heaviest block', 'Up to 500 kg', 'S11'], ['Drawn', 'Larger groups of blocks', a]], 'Steel blocks between the shells, some with boron, stop neutrons. Water flows around them.');
-  sheet('vessel', 'Vessel supports', [['Number', '9, one below the lower port of each sector', ['S35', 'S28']], ['Size', 'Schematic', a]], 'Each support bends to let the vessel grow outward when it warms, but holds it against fast sideways motion.');
+  sheet('vessel', 'Vessel supports', [['Number', '9, one below the lower port of each sector', ['S35', 'S28']], ['Size', 'Schematic', a]], 'The supports slide, so the vessel can grow outward when it warms. The 2001 design used flexible plates on the coils instead. The shape drawn is schematic.');
 
   part('ports', 'Ports', 'boundary', 44, '#6f8597', 'Openings in the vessel give access for heating, measurement, pumping and robots. Ducts carry them out to the cryostat wall.', [
     ['Openings', '44', 'S11'], ['Upper', '18', 'S12'], ['Equatorial', '17', 'S12'], ['Lower', '9 large', 'S28'], ['Sum', '18 + 17 + 9 = 44', d], ['Upper opening, 2001', 'Up to 1.15 m wide, 1.16 m high', 'S12'], ['Equatorial opening, 2001', '1.75 × 2.2 m', 'S12'], ['Lower opening, 2001', 'Up to 1.39 m wide, 2.18 m high', 'S12'],
@@ -108,7 +108,7 @@
 
   part('vvts', 'Vessel thermal shield', 'boundary', 9, '#b9c6d2', 'A cold, silvered steel skin between the warm vessel and the very cold magnets. It catches heat that would otherwise reach the coils.', [
     ['Temperature', '80 to 100 K', 'S11'], ['Surface', 'Silver-coated or polished steel', 'S11'], ['Panels', '27: three per sector', ['S35', 'S34']], ['Shield area, all shields', 'About 5,000 m²', 'S11'], ['Inboard gap from vessel to coils, 2001', '144 mm', 'S32'], ['Outboard contour', null, u],
-  ], 'All its cooling pipes were replaced after stress corrosion cracks were found in 2022.', 'assumed');
+  ], 'Its cooling pipes had to be replaced after stress corrosion cracks were found in 2022.', 'assumed');
   sheet('vvts', 'Inboard panel', [['Thickness', '20 mm', 'S33'], ['Width', '40° in one piece', 'S35'], ['Cooling tubes', '13.5 mm across, omitted', 'S33']], 'The panel was drawn half-way between the vessel and the coils.');
   sheet('vvts', 'Outboard panels', [['Width', 'Two halves of 20°', 'S35'], ['Port shrouds', 'Omitted', a]], 'Two halves close around the vessel sector on the assembly tool.');
 
@@ -154,7 +154,7 @@
 
   part('pcr', 'Pre-compression rings', 'field', 6, '#d59a48', 'Strong glass-fibre rings pull the toroidal field coils inward at the top and bottom, which keeps them pressed together.', [
     ['Rings', '3 on top, 3 below', ['S1', 'S9']], ['Inner diameter', '5 m', 'S10'], ['Mass of one ring', 'About 3 t', 'S10'], ['Force on each coil', '7,000 t inward, all rings', 'S9'], ['Ring section', null, u],
-  ], 'Three spare rings were made, because the lower set would be very hard to replace.', 'assumed');
+  ], 'Ten rings were made: six to install, three spares stored below the machine, and one more spare for the top.', 'assumed');
   sheet('pcr', 'Glass-fibre ring', [['Material', 'Glass-fibre composite', ['S1', 'S9']], ['Drawn section', '280 × 270 mm', a]], 'Glass fibre is strong and does not conduct, so no currents flow in the rings.');
 
   // ---------- Cryostat and heating ----------
@@ -166,7 +166,7 @@
   sheet('heating', 'Faraday screen', [['Bars drawn', '22', a]], 'The bars protect the straps and let only the useful wave through.');
   sheet('heating', 'Launcher plug', [['Launchers', 'One or two equatorial, three or four upper', 'S29'], ['Drawn', 'One equatorial, four upper', a]], 'Waves from gyrotrons, 1 MW each, arrive through waveguides.');
   sheet('heating', 'Front shield', [['Openings', 'Three, schematic', a]], 'The shield blocks neutrons and lets the wave beams pass.');
-  sheet('heating', 'Steering mirrors', [['Steering', 'Toroidal at the equatorial launcher', 'S15'], ['Shape', 'Schematic', a]], 'Mirrors aim the beams at the right place in the plasma.');
+  sheet('heating', 'Steering mirrors', [['Steering, 2001', 'Toroidal at the equatorial launcher', 'S15'], ['Shape', 'Schematic', a]], 'Mirrors aim the beams at the right place in the plasma. The steering direction was changed after 2001.');
   sheet('heating', 'Beam openings', [['Steering', 'Poloidal at the upper launchers', 'S15'], ['Shape', 'Schematic', a]], 'The upper launchers aim at small regions where instabilities grow.');
   sheet('heating', 'Beam duct', [['Closest approach to the axis, 2001', '5.30 m', 'S15'], ['Duct exit, 2001', '582 × 1,360 mm', 'S15'], ['Downward tilt', 'Omitted', a], ['Third duct', 'Reserved for a later injector', ['S15', 'S29']]], 'The beams enter at a slant, along the plasma current. The injectors outside the cryostat are not drawn.');
   sheet('heating', 'Duct flange', [['Shape', 'Schematic', a]], 'The injector would join here.');
@@ -272,6 +272,6 @@
     about: 'ITER is an international tokamak that should show a burning plasma: one heated mostly by its own fusion reactions. This page shows how the machine fits together. Shapes were traced from the published 2001 design and checked against current sizes. Azimuths are drawing choices.',
     tags: ['Tokamak', 'Superconducting', 'Under assembly'],
   };
-  const HEADCARDS = [['plasma', 'Major radius', 'Major radius'], ['plasma', 'Plasma current', 'Plasma current'], ['tf', 'Peak field at the conductor', 'Peak coil field'], ['cryostat', 'Size', 'Cryostat']];
+  const HEADCARDS = [['plasma', 'Major radius', 'Major radius'], ['plasma', 'Plasma current', 'Plasma current'], ['tf', 'Peak field at the conductor', 'TF coil peak field'], ['cryostat', 'Size', 'Cryostat']];
   root.MACHINE_DOCS = { VESSEL_VIEW, HEAD, HEADCARDS, SOURCES, GROUPS, PARTS, JOINS, ORDER, SUBMAP, SUBDOCS, GLOSSARY, NOT_DRAWN };
 })(globalThis);

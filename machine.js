@@ -124,7 +124,7 @@
       }
       add(pc, merge(blocks), 'teal', 'In-wall shielding', V(2.1, 0, 0));
       // One gravity support under the lower port of each sector.
-      add(pc, merge([box(0.9, 1.1, 0.12, 9.6, 0, -5.82), ...seq(6, (k) => box(0.05, 0.9, 1.16, 9.25 + 0.14 * k, 0, -6.46)), box(0.9, 1.1, 0.16, 9.6, 0, -7.12)]), 'bolt', 'Vessel supports', V(0, 0, -2));
+      add(pc, merge([box(0.9, 1.1, 0.12, 9.6, 0, -5.82), box(0.6, 0.8, 0.98, 9.6, 0, -6.37), box(0.8, 1, 0.1, 9.6, 0, -6.91), box(1.3, 1.2, 0.22, 9.6, 0, -7.08)]), 'bolt', 'Vessel supports', V(0, 0, -2));
     }
 
     // ---------- Port structures ----------
