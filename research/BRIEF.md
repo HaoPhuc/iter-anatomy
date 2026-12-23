@@ -5,7 +5,7 @@ Goal: sourced numbers for a 3D study model of ITER in metres, machine axis = Z, 
 
 ## Where to read
 1. Local copies of public documents (PDF + `pdftotext -layout` .txt beside each) in
-   `C:\Users\huynh\AppData\Local\Temp\claude\s\646466167000\scratchpad\src` (still downloading for a few minutes):
+   `(scratch folder)` (still downloading for a few minutes):
    - `EBH_6.1v2` ITER Engineering Basis Handbook vol. 2 ch. 6.1 "Magnet systems" (ITER Organization, Aug 2026) - CURRENT design, best source.
      URL https://www.iter.org/sites/default/files/media/2026-08/ch6.1_vol2_fully_assembled_emi_2.pdf (CC BY-NC-ND 3.0 IGO: cite numbers, never copy figures)
    - `EBH_7.1`, `EBH_v1_ch4` handbook chapters. URLs https://www.iter.org/sites/default/files/media/2026-05/ch7.1_combined_files.pdf and
