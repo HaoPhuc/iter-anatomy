@@ -346,12 +346,12 @@
       const tubeG = merge([tubeRun(mir(halfRing(V0.od / 2, V0.id / 2)), HALF.slice(0, OPEN - 12)), tubeRun(ringS(V0.od / 2, V0.id / 2), [...HALF.slice(OPEN - 12), ...FULL])]);
       const cuG = merge([tubeRun(mir(halfRing(hole, V0.od / 2)), HALF.slice(0, OPEN - 6)), tubeRun(ringS(hole, V0.od / 2), [...HALF.slice(OPEN - 6), ...FULL])]);
       const blockG = extr(whole, V0.block), halfG = extr(mir(cutBlock), V0.block);
-      const O1 = V(0.3, 0, 1.2), I1 = V(-0.5, 0, 1.75); // up and away from the dome
+      const O1 = V(0.15, 0, 1.45), I1 = V(-0.6, 0, 1.75); // up and away from the dome
       for (let i = 0; i < V0.n; i++) {
         const az = step * (i + 0.5), pc = piece('divertor', `Cassette ${i + 1}`, az, V(0, 0, -5), { front: inWedge(az, 10), detach: V(0, 0, 0) });
         add(pc, bodyG, 'steel2', 'Cassette body', V(0, 0, -0.5));
         add(pc, supportG, 'blue', 'Target supports', V(0, 0, 0.35));
-        add(pc, domeG(0, -0.012), 'tungsten', 'Dome tiles', V(0, 0, 1.75)); add(pc, domeG(-0.014, -0.07), 'copper', 'Dome heat sink', V(0, 0, 1.4));
+        add(pc, domeG(0, -0.012), 'tungsten', 'Dome tiles', V(0, 0, 2.1)); add(pc, domeG(-0.014, -0.07), 'copper', 'Dome heat sink', V(0, 0, 1.75));
         inst(pc, innerRow, 'arrayTile', rowsOf(V0.innerRows, step / (V0.innerRows + 0.35)), 'Inner target rows', I1);
         inst(pc, outerRow, 'arrayTile', rowsOf(V0.rows, rowA), 'Tungsten monoblocks', O1, 'array');
         inst(pc, blockG, 'tungsten', FULL, 'Tungsten monoblocks', O, 'unit'); inst(pc, halfG, 'tungsten', HALF, 'Tungsten monoblocks', O, 'unit');
