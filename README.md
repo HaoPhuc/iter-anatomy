@@ -1,70 +1,113 @@
-# Workbench example in the fusion-machine-anatomy skill
+# ITER Anatomy
 
-Open **index.html** directly. To create **WEST.html** run `node checks/pack.mjs` before the offline test. This is the WEST example. See [the adaptation guide](../../references/spm1-workspace.md) before using it for another device.
+An interactive 3D anatomy of ITER, the tokamak under assembly in Saint-Paul-lez-Durance, France. It is a static page that shows how the machine fits together, for students.
 
-# WEST Tokamak · Phase 2
+**Reference only.** The model cannot establish dimensions, tolerances, operating limits, assembly steps or maintenance procedures.
 
-An offline study model of WEST at CEA Cadarache, France. Open **index.html** in a WebGL-enabled browser, keeping the CSS files, `vendor/`, `data.js` and `machine.js` beside it. **WEST.html** contains the same viewer in one portable file. No package install, account, network or server is needed to explore. Published source links need internet access. Optional hand input loads MediaPipe on demand and uses your camera locally. Voice uses the browser speech service, which may send audio off-device. Both require explicit activation. Typed commands work offline.
+## Start
 
-The workspace follows MinimaK SPM1 with Colour, Greyscale, Blueprint and Hologram. Use the cube menu to change the appearance. Start with the assembled machine. **Cutaway** opens the front. **Run guide** follows the heat path. **Divertor example** jumps directly to a plasma-facing unit. **Install** contains only illustrative reference views of the lower target and ports. **Documentation** downloads the tagged study reference as HTML.
+Open `index.html` in a browser with WebGL. Keep the other files beside it. There is no install, build step, account or server. Source links need internet access.
 
-Reference only. This schematic identifies subsystems. It cannot establish as-built dimensions, tolerances, operating limits, assembly steps or maintenance procedures.
-
-## Explore the lower target
-
-1. Choose **Cutaway** and switch off **Plasma**. Select **Lower divertor** in the list or pick a visible sector. Choose **Inspect component**.
-2. Select a sector or use the arrows. **Take apart** separates the cooled target, attachments and support plate. The small arrows beside All show the illustrative sequence.
-3. Choose **Inside a PFU** or click a row in the focused sector. Pick any of the 38 plasma-facing units from the selector. The section opens successive layers along the tube. The tungsten, soft copper and CuCrZr tube stay bonded. Select the twisted insert to read its sheet.
-4. Esc returns one level at a time. Done leaves inspection. Choose **All components** to return to the search list. A retained sheet stays with its component until closed with ×.
+Hand input downloads MediaPipe and processes the camera locally. Voice input uses the browser's speech service, which may send audio off the device. Both start only when you switch them on.
 
 ## Controls
 
-| Action | Mouse, touch or keyboard |
+| Action | How |
 | --- | --- |
-| Orbit | Drag, or focus the canvas and press the arrow keys |
-| Pan | Right-drag, Shift-drag or Shift with arrows |
-| Zoom | Wheel, pinch or + and − |
-| Frame | Home icon or 0 |
-| Find and inspect | / to search, select then I, double-click, or the arrow in the list |
-| Vacuum vessel | H or the eye beside Cutaway hides or restores the wall without moving the camera. Shared links remember this setting. |
-| Plasma | P in Cutaway |
-| Explode and spread | E and [ or ] |
-| Cycle pieces | Comma and period |
-| Ghost other parts | G |
-| Take apart | T for the lower target or illustrative ports |
-| Follow a connection | Use the link in the record. Backspace returns to the previous inspection |
-| Share | Copy link. Local file links work on machines with the same path. For web links serve the static files together |
-| Phone | Scroll down for the record. Diagram returns to the same view |
+| Orbit | Drag, or arrow keys on the canvas |
+| Pan | Right-drag, or Shift-drag |
+| Zoom | Wheel, pinch, `+` and `-` |
+| Home view | `0` or the home icon |
+| Find a part | `/` |
+| Inspect | Double-click, `I`, or the arrow in the list |
+| Hide the cryostat | `H`, or the eye button |
+| Plasma on or off | `P` in the cutaway |
+| Explode, spread | `E`, then `[` and `]` |
+| Previous or next piece | `,` and `.` while inspecting |
+| Take apart | `T` while inspecting |
+| Ghost of the machine | `G` while inspecting |
+| Go back | `Esc` one level, `Backspace` to the previous part |
+| Share a view | Copy link |
 
-## What the sources establish
+To look inside a plasma-facing unit (PFU), inspect the divertor and choose **Inside a PFU**. The cube menu changes the theme: Colour, Greyscale, Blueprint or Hologram. On a phone, scroll down for the part record and tap **Diagram** to return.
 
-The model represents the 2021 full tungsten lower target. [CEA’s installation report](https://irfm.cea.fr/2021/09/west-s-habille-en-monobloc/) gives 456 units with 35 monoblocks each. The 12 sectors and 38 units per sector follow [the WEST research plan](https://irfm.cea.fr/wp-content/uploads/2024/12/WEST_research_plan_v1_2015_02-1.pdf#page=107). Earlier test articles have a different projected total. The sheet distinguishes the qualification dimensions from the tapered drawing.
+## Evidence
 
-Open Sources for the complete ledger and omissions. Select a published tag to open the corresponding document. Derived values include their arithmetic. Assumed values describe this drawing. Awaiting owner data denotes a gap. The plasma is a representative boundary, not a discharge simulation. Azimuths increase counterclockwise from the drawing’s +X axis viewed from above. They do not identify survey datums or official sector numbers.
+Every value on the page has a tag.
 
-The exterior is opened for study. The central stack, four external copper bands, six port assemblies, interfaces and mounting details are illustrative. Shields, iron return limbs, diagnostics and most plant services are omitted. The sector view uses simple outer surfaces. The single-unit view replaces these with bored solids and a longitudinal cutaway. Colours identify parts.
+| Tag | Meaning |
+| --- | --- |
+| Published · S1 to S40 | Read on that source. The tag opens it. |
+| Read off a drawing | Read by eye off a published drawing or photo. Approximate. |
+| Derived | Worked out from tagged values |
+| Assumed | Picked for the drawing. The real part may differ. |
+| No open source found | A gap. No number is given. |
 
-## Maintain the model
+Shapes come mostly from the published 2001 design and were checked against current sizes. Values from that design carry the year 2001. Later design changes may not show.
 
-- `data.js` holds the evidence, sources, part records, glossary, connections and sheets.
-- `MACHINE_DOCS.VESSEL_VIEW` in `data.js` names the enclosure parts. Use `{ label: 'Outer vessel', parts: ['outerVessel'] }` for a drawn cryostat with that ID. Use `null` if no enclosure is drawn. This example labels the vacuum vessel because the cryostat is omitted.
-- `machine.js` builds the geometry in centimetres, with Z up. Angle and dimensional approximations are identified in the code and records.
-- `index.html` owns the camera, ink and lighting passes, interactions, links and window.__app.
-- For a new device, replace the header SVG (`.coil-mark`), embedded tab icon and overview (`magnetDrawing` and its SVG viewBox). Adapt the artwork checks in `checks/west.js` and `checks/workspace.js` to the new geometry.
-- The WEST example draws an illustrative pink edge with extra light near the lower divertor. For a different machine, follow the [plasma appearance guide](../../references/rendering.md#plasma-appearance). Adapt `plasmaMaterial()` and the WEST-specific pixel checks in `checks/plasma.js` together.
-- `workspace.css` supplies the MinimaK layout. `west.css` adapts its inspector and technical sheets. `fonts.css` embeds Archivo and Red Hat Mono with their OFL licences.
-- `vendor/` contains Three.js r160 and the MIT licence.
-- `node checks/pack.mjs` regenerates the portable copy from the source files.
+| Basis | Parts |
+| --- | --- |
+| Published parameters | Plasma, poloidal field coils, central solenoid. Coil positions come from a third-party model, not an ITER document. |
+| Traced by eye | Toroidal field coils, vessel, ports, blanket, divertor |
+| Schematic | In-vessel coils, both thermal shields, cryopumps, correction coil placement, pre-compression rings, heating, cryostat sections |
 
-### Check locally
+### Open data gaps
 
-Use Node 18 or newer and Chrome, Chromium or Edge. Run one suite at a time without editing the files during a run. In PowerShell 7 or a POSIX shell, run the following from the project folder. Use UTF-8 output for the gate JSON.
+- Blanket: modules per row. 434 of 440 modules are drawn. Outboard shield blocks are thinner than in the 2001 design, because their cut-outs are not modelled.
+- Divertor: the number of units per inner target.
+- In-vessel coils: the corners of the ELM coils.
+- Angles: toroidal field coil 1, port 1 and the vessel sector numbers. Angles on the page are drawing choices.
+- Ports of the heating launchers and the cryopumps, and the size of the pumps.
+- Correction coils: radius and height of the top and bottom coils.
+- Poloidal field coils: positions in an ITER document.
+- Pre-compression rings: the cross-section.
+- Vessel thermal shield: the outboard contour. Cryostat shield: the panel layout.
+- Cryostat: the heights of the sections, apart from the upper cylinder.
+
+Not drawn: magnet feeders, neutral beam injectors, diagnostics and test blanket modules, small lower ports and extra pumping ducts, cooling pipes and manifolds, cassette rails and locks, the bioshield and pit.
+
+A few solids overlap slightly where they join: lower port stubs with the in-wall shielding, coil case flanges, and blanket supports with their blocks.
+
+## Rights
+
+- No ITER CAD was used. None with an open licence was found.
+- No ITER photo or drawing is included. The page's shapes were drawn for this model.
+- The ITER Engineering Basis Handbook is CC BY-NC-ND 3.0 IGO. It is cited for numbers only.
+- Three.js r160 is MIT (`vendor/LICENSE.txt`). The fonts are under the SIL Open Font License (`fonts.css`).
+
+## Files
+
+| File | Content |
+| --- | --- |
+| `index.html`, `workspace.css`, `iter.css`, `fonts.css` | Viewer |
+| `data.js` | Sources, part records, evidence tags, glossary |
+| `machine.js`, `kit.js` | Geometry in metres, and its helpers |
+| `research/` | Research notes with sources |
+| `checks/` | Data check and browser checks |
+| `hub/` | Entry and transparent renders for the Fusion Anatomy Hub |
+
+## Checks
+
+Use Node 18 or newer with Chrome, Chromium or Edge. Run one browser check at a time and leave the files alone while it runs. Set `CHECK_FLAGS="--use-angle=d3d11"` on Windows to use the graphics card.
 
 ```sh
 node checks/check-data.mjs data.js --cite-file index.html --release
 node checks/check.mjs . checks/smoke.json out/smoke
-node checks/gate/matrix.mjs --themes lab,greyscale,blueprint,dark --states "home;cut:A.setMode('cut');plasma:A.inspect('plasma');inspect:A.inspect('lower');apart:A.setApart(true);unit:A.setUnit(19)" --links "#part=lower&piece=sector-at-300&unit=19&sheets=cooling-tube;#part=ports&apart=1&step=2;#hide=vessel&cut=0&theme=dark" > out/gate.json
-node checks/check.mjs . out/gate.json out/gate
+
 node checks/pack.mjs
 node checks/check.mjs . checks/offline.json out/offline
 ```
+
+`pack.mjs` writes `ITER.html`, the whole page in one file. Git ignores it.
+
+The theme and window size matrix, in PowerShell 7 or a POSIX shell:
+
+```sh
+mkdir -p out
+node checks/gate/matrix.mjs --quick --numbered-ok --states "home;explode:A.setMode('explode');inspect:A.setMode('cut'),A.inspect('tf',A.piecesOf.get('tf')[0]);apart:A.setApart(true);unit:A.endInspect(),A.inspect('divertor',A.piecesOf.get('divertor')[0]),A.setUnit(11)" --links "#part=tf;#part=divertor&apart=1" > out/gate.json
+node checks/check.mjs . out/gate.json out/gate
+```
+
+Leave out `--quick` for the full matrix, which takes much longer.
+
+`node hub/render.mjs` remakes the hub renders. It needs Node 22 or newer, Chrome, and Python with Pillow.

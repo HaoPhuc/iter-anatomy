@@ -6,10 +6,12 @@ Folder `iter-anatomy`, own local git repo, preview port 5201. No push, no publis
 - Research with sources in `research/`; geometry in `machine.js` (one table `D`), evidence in `data.js`, helpers in `kit.js`.
 - Full, cutaway, exploded, inspect, take-apart and PFU views; four themes; phone layout.
 - Independent review of numbers, geometry and code; its findings are fixed.
+- `README.md`, `AGENTS.md`, `CLAUDE.md`.
 - `hub/`: `hub-entry.json` and transparent renders (`node hub/render.mjs`).
 
 ## Open
-- `README.md` is still the text of the starter (WEST). `AGENTS.md` and `CLAUDE.md` are missing. Writing them waits for the user's approval.
+- Older commits hold a local path in `STATUS.md` and `research/BRIEF.md`. Clean the history before the repo goes public.
+- The full (not quick) theme and size matrix has not been run.
 - The user decides about a GitHub repo and publication. The hub integration belongs to another session.
 
 ## Small known overlaps in the drawing
@@ -17,7 +19,7 @@ Lower port stubs with the in-wall shielding, TF ring flanges with the coil case,
 
 ## Contract between machine.js, data.js and index.html
 - `MachineGeometry.build(THREE, paint)` returns `{ root, pieces, angleOf(j), unit }`. `unit` describes the plasma-facing unit (PFU) view of the divertor.
-- `MachineGeometry.D` holds every dimension that is drawn, with its source in a comment. The overview drawing reads `plasma`, `tf`, `pf` and `cs` from it.
+- `MachineGeometry.D` holds the main dimensions, with sources in comments. The overview drawing reads `plasma`, `tf`, `pf` and `cs` from it.
 - Mesh `mode`: `front` and `back` (the front is hidden in the cutaway), `array` (rows you can pick for the PFU view), `unit` (PFU view only), `inner` (only when its own part is inspected).
 - Frame: metres, z = 0 at the TF mid-plane, cutaway wedge from -120° to 0°.
 - Parts: plasma, blanket, divertor, ivc | vessel, ports, vvts, cryopumps | tf, pf, cs, cc, pcr | cryostat, cts | heating.
