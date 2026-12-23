@@ -23,7 +23,7 @@ for(const theme of ['greyscale','blueprint','dark','lab']){
 }
 by('tsDocs').onclick();
 const guide=await (await fetch(by('tsDocs').href)).text();
-ok(guide.includes('ITER')&&guide.includes('Cooling tube')&&guide.includes('Awaiting owner data')&&!/SPM1|WEST/.test(guide),'downloaded guide uses ITER evidence and preserves gaps');
+ok(guide.includes('ITER')&&guide.includes('Cooling tube')&&guide.includes('No open source found')&&!/SPM1|WEST/.test(guide),'downloaded guide uses ITER evidence and preserves gaps');
 for(const id of ['bSettings','bVoice','bHand','bHelp','tSources']){
  click(id);ok(by('dialog').open&&by('contents').children.length,id+' opens without hardware access');click('closeDialog');
 }

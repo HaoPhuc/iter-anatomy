@@ -53,9 +53,9 @@ if (hoverSample) {
 A.select('tf'); await settle();
 ok(document.querySelector('#record h2')?.textContent.includes(D.PARTS.find((p) => p.id === 'tf').name), 'select shows the part record');
 ok(/select=tf/.test(location.hash), `select is in the address (${location.hash})`);
-// A value no source gives shows "Awaiting owner data" and no number.
+// A value no source gives shows "No open source found" and no number.
 const wait = [...document.querySelectorAll('#record td.num')].find((td) => td.querySelector('.chip.awaiting'));
-ok(wait && wait.textContent.trim() === 'Awaiting owner data', `an awaiting row reads "Awaiting owner data" (${wait ? wait.textContent.trim() : 'none'})`);
+ok(wait && wait.textContent.trim() === 'No open source found', `an awaiting row reads "No open source found" (${wait ? wait.textContent.trim() : 'none'})`);
 
 // Inspect: the part alone, framed in the free rect below the bar, the rest a ghost.
 A.inspect('ports'); await settle();

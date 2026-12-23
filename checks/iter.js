@@ -54,5 +54,14 @@ A.endInspect();A.homeView();await settle();
 const cam=[A.goal.az,A.goal.el].join();
 A.inspect('divertor',cas);A.setUnit(11);await settle();A.endInspect();await settle();
 ok([A.goal.az,A.goal.el].join()===cam,'leaving a PFU turns the camera back to the open side');
+A.inspect('divertor',cas);A.setUnit(11);await settle();A.setApart(true);A.endInspect();await settle();
+ok([A.goal.az,A.goal.el].join()===cam,'so does taking the cassette apart from the PFU view');
+// Choosing a closed shell must not shut the cutaway.
+A.setMode('cut');A.select('cryostat',P('cryostat')[1]);await settle();
+ok(P('cryostat')[1].children.some(m=>m.userData.mode==='front'&&!m.visible),'choosing a cryostat section keeps the cutaway open');
+A.select(null);
+const box=document.getElementById('search'),finds=q=>{box.value=q;box.oninput();return document.querySelectorAll('#list .ti').length};
+for(const q of ['first wall','TF','CS','PFU','Nb-Ti','nb3sn'])ok(finds(q)>0,'search finds "'+q+'"');
+ok(finds('zzzz')===0,'search shows nothing for nonsense');finds('');
 A.inspect('divertor',cas);await settle();
 return out;

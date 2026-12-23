@@ -247,11 +247,11 @@
         const { r, z, w, h, clamps } = D.pf[n], pc = piece('pf', `${n}`, 0, V(0, 0, up[n]), { detach: V(0, 0, Math.sign(up[n]) * (n === 'PF1' || n === 'PF6' ? 1.5 : 0)) }), d = h / packs[n];
         const rings = (a, len) => merge(seq(packs[n], (i) => arc(box2(r - w / 2, r + w / 2, z - h / 2 + i * d + 0.007, z - h / 2 + (i + 1) * d - 0.007), a, len, 3)));
         add(pc, rings(to, 360 + from - to), 'nbti', 'Double pancakes', O, 'back'); add(pc, rings(from, to - from), 'nbti', 'Double pancakes', O, 'front');
-        const e = 0.09, W = w + 0.04, H = h + 0.04, jaw = 0.42;
+        const e = 0.09, W = w + 0.04, H = h + 0.04, pair = n === 'PF3' || n === 'PF4', jaw = pair ? 0.82 : 0.42; // paired plates pass either side of a side correction coil
         // The strut runs from the clamp to the nearest point of the coil case.
         const c = [r, z], near = outP.reduce((a, b) => (Math.hypot(b[0] - c[0], b[1] - c[1]) < Math.hypot(a[0] - c[0], a[1] - c[1]) ? b : a)), side = Math.abs(near[0] - r) / W > Math.abs(near[1] - z) / H;
         const p = side ? V(r + Math.sign(near[0] - r) * W / 2, 0, z) : V(r, 0, z + Math.sign(near[1] - z) * H / 2), q = V(near[0], 0, near[1]).lerp(p, -0.03);
-        const strut = bar([p, q], [V(0, 1, 0), V(0, 1, 0)], 0.34, side ? 0.5 : 0.42, false);
+        const plate = (y, t) => bar([p, q].map((v) => V(v.x, y, v.z)), [V(0, 1, 0), V(0, 1, 0)], t, side ? 0.5 : 0.42, false), strut = pair ? merge([plate(-0.36, 0.08), plate(0.36, 0.08)]) : plate(0, 0.34);
         const g = merge([box(e, jaw, H + 2 * e, r - W / 2 - e / 2, 0, z), box(e, jaw, H + 2 * e, r + W / 2 + e / 2, 0, z), box(W, jaw, e, r, 0, z + H / 2 + e / 2), box(W, jaw, e, r, 0, z - H / 2 - e / 2), strut]);
         const at = seq(clamps, (i) => 10 + 360 / clamps * i);
         inst(pc, g, 'steel2', at.filter((a) => !inWedge(a)).map(turn), 'Clamps', V(0, 0, -1.6 * Math.sign(up[n]))); tag(pc, paint.instanced(g, 'steel2', at.filter((a) => inWedge(a)).map(turn), { part: 'pf' }), 'Clamps', V(0, 0, -1.6 * Math.sign(up[n])), 'front');
@@ -263,9 +263,9 @@
       const C = D.cc, loop = (pts, nrm, a, b) => bar(pts, nrm, a, b, true);
       // A loop in (angle, u) with rounded corners.
       const path = (a0, a1, u0, u1, ra, ru) => { const o = []; const arcTo = (ca, cu, s) => { for (let i = 0; i <= 4; i++) { const t = (s + i / 4) * Math.PI / 2; o.push([ca + ra * Math.cos(t), cu + ru * Math.sin(t)]); } }; arcTo(a1 - ra, u1 - ru, 0); for (let i = 1; i < 10; i++) o.push([a1 - ra + (a0 - a1 + 2 * ra) * i / 10, u1]); arcTo(a0 + ra, u1 - ru, 1); arcTo(a0 + ra, u0 + ru, 2); for (let i = 1; i < 10; i++) o.push([a0 + ra + (a1 - a0 - 2 * ra) * i / 10, u0]); arcTo(a1 - ra, u0 + ru, 3); return o; };
-      const flat = (z) => { const p = path(-28, 28, z > 0 ? 4.68 : 5.3, 7.42, 5, 0.45).map(([a, r]) => V(r * Math.cos(a * DEG), r * Math.sin(a * DEG), z)); return [p, p.map(() => V(0, 0, 1))]; };
+      const flat = (z) => { const p = path(-28, 28, z > 0 ? 4.68 : 5.4, 7.42, 5, 0.45).map(([a, r]) => V(r * Math.cos(a * DEG), r * Math.sin(a * DEG), z)); return [p, p.map(() => V(0, 0, 1))]; };
       const curved = () => { const q = path(-C.span / 2, C.span / 2, C.z0, C.z1, 3, 0.55); return [q.map(([a, z]) => V(C.r * Math.cos(a * DEG), C.r * Math.sin(a * DEG), z)), q.map(([a]) => V(Math.cos(a * DEG), Math.sin(a * DEG), 0))]; };
-      for (const [name, zz, up, w] of [['Top', 7, 17, [0.144, 0.233]], ['Side', null, 0, [0.144, 0.164]], ['Bottom', -7.03, -9, [0.144, 0.233]]]) {
+      for (const [name, zz, up, w] of [['Top', 7, 17, [0.233, 0.144]], ['Side', null, 0, [0.144, 0.164]], ['Bottom', -7.03, -9, [0.233, 0.144]]]) {
         const [p, n] = zz === null ? curved() : flat(zz), g = loop(p, n, w[0], w[1]), inner = loop(p.map((q, i) => q.clone().addScaledVector(n[i], 0.004)), n, w[0] - 0.03, w[1] - 0.04);
         for (let i = 0; i < 6; i++) { const a = 30 + 60 * i, pc = piece('cc', `${name} coil at ${norm(a)}°`, a, V(zz === null ? 17 : 0, 0, up), { front: inWedge(a) }); add(pc, g, 'blue', 'Coil case'); add(pc, inner, 'nbti', 'Winding', V(zz === null ? 0.9 : 0, 0, Math.sign(up) * 0.9), 'inner'); }
       }
@@ -309,11 +309,11 @@
       // Three window-frame coils per sector, on the vessel wall behind the blanket.
       const near = (z) => { for (let i = 0; i < vIn.length; i++) { const a = vIn[i], b = vIn[(i + 1) % vIn.length]; if (Math.min(a[0], b[0]) > 6 && (a[1] - z) * (b[1] - z) <= 0 && a[1] !== b[1]) { const f = (z - a[1]) / (b[1] - a[1]), l = Math.hypot(b[0] - a[0], b[1] - a[1]), nr = Math.abs(b[1] - a[1]) / l; return { r: a[0] + f * (b[0] - a[0]), nr, nz: (b[0] - a[0]) / (b[1] - a[1]) * -nr }; } } };
       for (const [n, z0, z1, w] of [['Upper', 2.2, 3.55, 15], ['Equatorial', -0.72, 1.96, 8.6], ['Lower', -2.25, -0.95, 15]]) {
-        const pts = [], m = 12; const P0 = (a, z) => { const w = near(z), r = w.r - 0.075 * w.nr, h = z - 0.075 * w.nz; return V(r * Math.cos(a * DEG), r * Math.sin(a * DEG), h); };
+        const m = 12, frame = (w0, w1) => { const w = (w1 - w0) / 2, c = (w0 + w1) / 2, pts = []; const P0 = (a, z) => { const w = near(z), r = w.r - 0.075 * w.nr, h = z - 0.075 * w.nz; return V(r * Math.cos(a * DEG), r * Math.sin(a * DEG), h); };
         const N0 = (a, z) => { const w = near(z); return V(w.nr * Math.cos(a * DEG), w.nr * Math.sin(a * DEG), w.nz); };
-        for (let i = 0; i < m; i++) pts.push([-w + 2 * w * i / m, z0]); for (let i = 0; i < m; i++) pts.push([w, z0 + (z1 - z0) * i / m]); for (let i = 0; i < m; i++) pts.push([w - 2 * w * i / m, z1]); for (let i = 0; i < m; i++) pts.push([-w, z1 - (z1 - z0) * i / m]);
-        const p = pts.map(([a, z]) => P0(a, z)), g = bar(p, pts.map(([a, z]) => N0(a, z)), 0.062, 0.36, true);
-        for (const c of sectors) add(piece('ivc', `${n} ELM coil at ${c}°`, c, V(2, 0, 0), { front: inWedge(c) }), g, 'copper', 'ELM turns');
+        for (let i = 0; i < m; i++) pts.push([-w + 2 * w * i / m, z0]); for (let i = 0; i < m; i++) pts.push([w, z0 + (z1 - z0) * i / m]); for (let i = 0; i < m; i++) pts.push([w - 2 * w * i / m, z1]); for (let i = 0; i < m; i++) pts.push([-w, z1 - (z1 - z0) * i / m]); for (const q of pts) q[0] += c;
+        const p = pts.map(([a, z]) => P0(a, z)), g = bar(p, pts.map(([a, z]) => N0(a, z)), 0.062, 0.36, true); return g; }, usual = frame(-w, w), narrow = n === 'Equatorial' ? frame(-3.2, w) : null; // narrowed where a neutral beam enters
+        for (const c of sectors) add(piece('ivc', `${n} ELM coil at ${c}°`, c, V(2, 0, 0), { front: inWedge(c) }), narrow && P.nb.includes(norm(c) < 0 ? norm(c) + 360 : norm(c) === -180 ? 180 : norm(c)) ? narrow : usual, 'copper', 'ELM turns');
       }
     }
 

@@ -208,8 +208,8 @@ const srcById = new Map(DOCS.SOURCES.map((s) => [s.id, s]));
 const slug = (t) => String(t).replace(/[−-](?=\d)/g, 'minus-').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
 // ---------- Evidence: every value carries a tag, and the page says what each tag means ----------
-const TAGS = { measured: 'Photo measurement', photo: 'Photo estimate', std: 'Standard reference', derived: 'Derived', assumed: 'Assumed', awaiting: 'Awaiting owner data', verify: 'To verify' };
-const TAG_KEY = { measured: 'measured on a photo whose scale was fitted to parts of known size (method in MEASUREMENTS.md)', photo: 'estimated from photographs', std: 'follows from a published standard; the machine\'s own part is not published',
+const TAGS = { measured: 'Measured on an image', photo: 'Read off a drawing', std: 'Standard reference', derived: 'Derived', assumed: 'Assumed', awaiting: 'No open source found', verify: 'To verify' };
+const TAG_KEY = { measured: 'measured on an image whose scale was fitted to parts of known size', photo: 'read by eye off a published drawing or photo; approximate', std: 'follows from a published standard; the machine\'s own part is not published',
   derived: 'worked out from tagged values', assumed: 'picked for the drawing; the real part may differ', awaiting: 'no open source that was read gives it',
   verify: 'drafted (or the starter\'s demonstration value) and not yet read on its source; must not survive into a shared page' };
 const tagLabel = (t) => (srcById.has(t) ? `Published · ${t}` : TAGS[t] || t);
@@ -876,7 +876,7 @@ function shownMesh(m){
  if(state.explode&&!iso.part&&ENCLOSURE.has(id)&&state.select!==id)return false; // the cryostat would hide the spread-out machine
  if(id==='plasma' && (!state.plasma||state.explode||iso.part) && iso.part!=='plasma')return false;
  // A piece chosen by name comes back into the cutaway; a whole shell stays open, or it would hide what is inside.
- if (!iso.part && state.cut&&!state.explode && (mode==='front'||pc.userData.front) && state.selPiece!==pc)return false;
+ if (!iso.part && state.cut&&!state.explode && (pc.userData.front ? state.selPiece!==pc : mode==='front'))return false;
  return true;
 }
 // Project the actual mesh vertices and instance bounds. A rotated world box
@@ -1074,7 +1074,7 @@ function pickAt(x,y,exact=false){
 const nameOf = (hit) => {
   const m = hit.mesh, pc = m.userData.piece, part = partById.get(m.userData.part);
   if (!iso.part) return `${part.name} · ${pc.userData.label}`;
-  return m.isInstancedMesh && hit.inst != null ? `${m.userData.sub}: ${hit.inst + 1} of ${m.count}` : m.userData.sub;
+  return m.isInstancedMesh && hit.inst != null ? (m.userData.mode === 'array' ? `${m.userData.sub}: unit ${hit.inst + 1} of ${m.count}` : m.userData.sub) : m.userData.sub;
 };
 
 // ---------- Actions: every button, key, link, voice or hand command calls these and nothing else ----------
@@ -1122,7 +1122,7 @@ function inspect(id, focus = null, o = {}) {
   for (const pc of pieces) pc.userData.dHold = !reduce.matches && pc.userData.part === id && pc.userData.dp < 0.5 ? now() + 0.3 : 0;
   hiddenParts.delete(id);fold('insp',false);
   iso.part = id; iso.focus = focus; iso.hot = null; state.select = id; state.hover = null;
-  iso.unit=0;
+  leaveUnit();
   refreshPieces(); refreshLit(); renderIsobar(); renderList(); renderRecord();focusRecord();
   frameIsolated(1.1, entering ? 0.3 : 0);
   const n = piecesOf.get(id).length;
@@ -1131,17 +1131,18 @@ function inspect(id, focus = null, o = {}) {
 function endInspect() {
   if (!iso.part) return;
   keptBy.set(iso.part, iso.pins);
-  if(iso.unit&&iso.unitFrom){Object.assign(goal,iso.unitFrom);iso.unitFrom=null}
-  const was = iso.part;state.selPiece=iso.focus;iso.unit=0;
+  leaveUnit();
+  const was = iso.part;state.selPiece=iso.focus;
   Object.assign(iso, { part: null, focus: null, apart: false, step: null, pins: [], hot: null, history: [] });
   state.select = was;
   refreshPieces(); refreshLit(); renderIsobar(); renderList(); renderRecord();
   if (iso.saved) { const {az,el}=goal;setTo(goal, iso.saved);if(az!==goal.az||el!==goal.el){goal.az=az;goal.el=el;frameParts(pieces,1.08);} startGlide(1.2); }focusRecord();
   announce('Back to the assembly');
 }
+function leaveUnit(){ if(iso.unit&&iso.unitFrom)Object.assign(goal,iso.unitFrom);iso.unit=0;iso.unitFrom=null; } // back to the camera from before the PFU view
 function setFocus(pc) {
   if (!iso.part) return;
-  iso.unit=0;iso.focus = pc; iso.step = null;
+  leaveUnit();iso.focus = pc; iso.step = null;
   if (!pc) iso.apart = false;
   refreshPieces(); refreshLit(); renderIsobar(); renderRecord();
   frameIsolated(0.9);
@@ -1158,7 +1159,7 @@ function stepPiece(d) {
 // A part with several pieces is taken apart one piece at a time, starting with the one nearest the viewer.
 function setApart(on) {
   if (!iso.part) return;
-  iso.unit=0;
+  leaveUnit();
   if (on && !comesApart(iso.part)) { announce('Nothing on this part comes off: it is one piece, or welded'); return; }
   if (on && !iso.focus) {
     const { dir } = basis(goal.az, goal.el);
@@ -1360,13 +1361,15 @@ function eye(parts,name){
  };
  return b;
 }
+// Search ignores hyphens and subscripts; one to three letters must start a word.
+const plain=t=>String(t).toLowerCase().normalize('NFKD').replace(/[‐-―−-]+/g,' ').replace(/\s+/g,' ');
 function renderList(){
  syncVessel();
- const q=$('search').value.trim().toLowerCase(),list=$('list'),filter=$('compFilter').value;
+ const q=plain($('search').value).trim(),list=$('list'),filter=$('compFilter').value;
  list.replaceChildren();
  for(const g of DOCS.GROUPS){
   if(filter&&filter!==g.id)continue;
-  const parts=DOCS.PARTS.filter(p=>p.group===g.id&&(!q||[p.name,p.what,...subsOf(p.id).keys(),...p.specs.flat()].join(' ').toLowerCase().includes(q)));
+  const parts=DOCS.PARTS.filter(p=>p.group===g.id&&(!q||(' '+plain([p.name,p.what,p.know,p.countNote,DOCS.ALIASES?.[p.id],...subsOf(p.id).keys(),...p.specs.flat()].join(' '))).includes((q.length<4?' ':'')+q)));
   if(!parts.length)continue;
   const group=el('li','tg'),head=el('div','tg-head'),caret=el('span','caret',g.name),rows=el('ul');
   group.dataset.group=g.id;caret.append(el('span','group-count',parts.length));
@@ -1650,7 +1653,7 @@ function setupInput(){
 
 function specTable(rows) {
   const t = el('table');
-  // An 'awaiting' row has no value (null): its chip alone says "Awaiting owner data", on screen and in print.
+  // An 'awaiting' row has no value (null): its chip alone says "No open source found", on screen and in print.
   for (const [label, value, tg] of rows) { const tr = el('tr'), td = el('td', 'num', value == null || tagList(tg).includes('awaiting') ? '' : value); td.append(...chips(tg)); tr.append(el('td', '', label), td); t.append(tr); }
   return t;
 }

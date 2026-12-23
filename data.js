@@ -24,9 +24,9 @@
     ['S18', 'FDR 2.3 blanket', 'Plant Description Document, ch. 2.3: Blanket', 'ITER Joint Central Team', FDR + 'PDD_2_03_Blanket.pdf', '2001-07', '2001 design. Module depth, first-wall thickness, toroidal layout and flexible supports.'],
     ['S19', 'iter.org blanket', 'Blanket', IO, 'https://www.iter.org/machine/blanket', 'Undated page', 'Number, size, mass, area and cooling of the blanket modules.'],
     ['S20', 'Divertor build', 'Manufacturing of the ITER tungsten divertor', 'T. Hirai, ITER Organization, IAEA', 'https://conferences.iaea.org/event/394/contributions/37590/attachments/21392/36860/Takeshi_Hirai.pdf', '2025-10-30', 'Cassette size and mass on slide 3, bevel on slide 4, monoblock size and gaps on slide 5.'],
-    ['S21', 'Outer target units', 'ITER plasma-facing components', 'K. Ezato, QST, ITER International School', 'https://www.iter.org/sites/default/files/education/%5B4-3%5D1901%20IIS%20PFC%20Ezato.pdf', '2019', 'Units per outer target on slide 6 and blocks per full-length prototype on slide 14.'],
-    ['S22', 'Tungsten R&D', 'Development of full-tungsten ITER divertor outer target', 'Y. Seki et al., IAEA FEC', 'https://conferences.iaea.org/event/46/contributions/8520/attachments/3777/4560/FIP_1-1.pdf', '2014', 'Heat loads, water conditions and the eleven units of a half-target.'],
-    ['S23', 'Outer target prototype', 'Outer vertical target prototype, paper 3283', 'Fukuda et al., QST, IAEA FEC', 'https://conferences.iaea.org/event/392/papers/35981/files/13663-Manuscript_FEC2025_3283_Fukuda_r0.pdf', '2025', 'Cooling tube, swirl tape diameter, block gap and support legs.'],
+    ['S21', 'Outer target units', 'Technology and Manufacturing of Plasma Facing Components', 'K. Ezato, QST, ITER International School', 'https://www.iter.org/sites/default/files/education/%5B4-3%5D1901%20IIS%20PFC%20Ezato.pdf', '2019', 'Units per outer target on slide 6 and blocks per full-length prototype on slide 14.'],
+    ['S22', 'Tungsten R&D', 'Development of Tungsten Monoblock Technology for ITER Full-Tungsten Divertor in Japan', 'Y. Seki et al., IAEA FEC', 'https://conferences.iaea.org/event/46/contributions/8520/attachments/3777/4560/FIP_1-1.pdf', '2014', 'Heat loads, water conditions and the eleven units of a half-target.'],
+    ['S23', 'Outer target prototype', 'Development of ITER divertor outer vertical target, paper 3283', 'Fukuda et al., QST, IAEA FEC', 'https://conferences.iaea.org/event/392/papers/35981/files/13663-Manuscript_FEC2025_3283_Fukuda_r0.pdf', '2025', 'Cooling tube, swirl tape diameter, block gap and support legs.'],
     ['S24', 'Tungsten qualification', 'Full-tungsten divertor qualification', 'JAEA, Plasma Conference', 'https://www.jspf.or.jp/PLASMA2014/PLACON2014/pdf/S6-5.pdf', '2014', 'Tube diameters 15 and 12 mm and the copper interlayer.'],
     ['S25', 'iter.org divertor', 'Divertor', IO, 'https://www.iter.org/machine/divertor', 'Undated page', 'Role, cassette parts, heat flux and mass.'],
     ['S26', 'Handbook 4', 'ITER Engineering Basis Handbook, vol. 1, ch. 4: Role and distinctive features', 'EUROfusion consortium, G. Federici (ed.)', 'https://www.iter.org/sites/default/files/media/2026-01/vol.1_ch.04_role_and_distinctive_feature_dv4qgd_v2_0.pdf', '2026-01', 'Goals and phases on pp. 23–24, plasma values in table 4.5, heating in table 4.9, pumping on p. 59.'],
@@ -36,13 +36,13 @@
     ['S30', 'iter.org heating', 'External heating systems', IO, 'https://www.iter.org/machine/supporting-systems/external-heating-systems', 'Undated page', 'Beam energy, beam power and gyrotron units.'],
     ['S31', 'FDR 2.7 pumping', 'Plant Description Document, ch. 2.7: Vacuum pumping and fuelling', 'ITER Joint Central Team', FDR + 'PDD_2_07_VPF.pdf', '2001-07', '2001 design. Torus cryopumps at divertor level.'],
     ['S32', 'FDR 2.8 cryostat', 'Plant Description Document, ch. 2.8: Cryostat and thermal shields', 'ITER Joint Central Team', FDR + 'PDD_2_08_Cryostat.pdf', '2001-07', '2001 design. Cryostat levels in figure 2.8-1, shield areas in table 2.8-1 and the inboard clearance on p. 14.'],
-    ['S33', 'Shield design', 'ITER thermal shield design, ITR/P1-41', 'IAEA FEC', 'https://www-pub.iaea.org/MTCD/meetings/PDFplus/2010/cn180/cn180_papers/itr_p1-41.pdf', '2010', 'Panel thickness on p. 5 and cooling tubes on p. 2.'],
+    ['S33', 'Shield design', 'Status of Design and R&D Activities for ITER Thermal Shield, ITR/P1-41', 'IAEA FEC', 'https://www-pub.iaea.org/MTCD/meetings/PDFplus/2010/cn180/cn180_papers/itr_p1-41.pdf', '2010', 'Panel thickness on p. 5 and cooling tubes on p. 2.'],
     ['S34', 'Seventh module', 'A tight squeeze', 'ITER Newsline', 'https://www.iter.org/node/20687/tight-squeeze', '2026-11-27', 'Contents and mass of a sector module, and how many are in the pit.'],
     ['S35', 'Assembly log', 'Tokamak assembly', IO, 'https://www.iter.org/project/tokamak-assembly', 'Read 2026-12-22', 'Dates of the module lifts, vessel supports and shield panels.'],
-    ['S36', 'Correction coils', 'Design of the ITER correction coils, ITR/P1-52', 'IAEA FEC', 'https://www-pub.iaea.org/MTCD/meetings/PDFplus/2010/cn180/cn180_papers/itr_p1-52.pdf', '2010', 'Turns, current and peak field of the correction coils.'],
+    ['S36', 'Correction coils', 'R&D of the ITER Correction Coil magnet system in China, ITR/P1-52', 'J. Wei et al., IAEA FEC', 'https://www-pub.iaea.org/MTCD/meetings/PDFplus/2010/cn180/cn180_papers/itr_p1-52.pdf', '2010', 'Turns, current and peak field of the correction coils.'],
     ['S37', 'FDR 2.4 divertor', 'Plant Description Document, ch. 2.4: Divertor', 'ITER Joint Central Team', FDR + 'PDD_2_04_Divertor%20doc.pdf', '2001-07', '2001 design. Cassette section in figure 2.4-1a and target angles in section 2.4.2.'],
     ['S38', 'Port plugs', 'US ITER port integration fact sheet', 'US ITER', 'https://usiter.ornl.gov/wp-content/uploads/2026/05/PORT-Fact-Sheet-Port-Integration-2026-May.pdf', '2026-05', 'Mass limits of upper and equatorial port plugs.'],
-    ['S39', 'Largest PF coil', 'Europe delivers ITER’s final poloidal field magnet', 'Fusion for Energy', 'https://fusionforenergy.europa.eu/news/europe-delivers-iters-final-poloidal-field-magnet/', '2024', 'Diameter and mass of PF3.'],
+    ['S39', 'Largest PF coil', 'Europe delivers ITER’s final Poloidal Field coil', 'Fusion for Energy', 'https://fusionforenergy.europa.eu/news/europe-delivers-iters-final-poloidal-field-magnet/', '2024', 'Diameter and mass of PF3.'],
     ['S40', 'Baseline briefing', 'Baseline press conference summary', IO, 'https://iter.org/sites/default/files/media/2024-07/baseline_press_conference_summary_july-2024_b.pdf', '2024-07', 'Dates of the operating phases.'],
   ];
   const SOURCES = src.map(([id, short, title, who, url, date, gives]) => ({ id, short, title, who, url, date, gives, accessed: read }));
@@ -64,14 +64,14 @@
     ['Heat to remove', 'Up to 736 MW', ['S19', 'S17']], ['Cooling water', '4 MPa, 70 °C', 'S19'], ['First-wall line', 'Read off a 2001 figure', [ph, 'S5']], ['Modules per row, current design', null, u],
   ], 'The 2024 baseline changed the first-wall armour from beryllium to tungsten. Splitting the traced wall into 6, 4 and 8 rows gives heights near the published 0.85 to 1.24 m.', 'photo', '440 modules are in the machine. 434 are drawn in nine groups, because the number of modules in each row is not public.');
   sheet('blanket', 'First-wall panels', [['Armour', 'Tungsten', ['S26', 'S28']], ['Heat sink', 'Copper alloy, CuCrZr', 'S26'], ['Thickness, 2001', '81 mm', 'S18'], ['Shaping and fingers', 'Omitted', a]], 'Each panel can be taken off its shield block. The real panels are shaped so that no edge faces the plasma directly.');
-  sheet('blanket', 'Shield blocks', [['Material', 'Steel, 316L(N)-IG', ['S18', 'S26']], ['Module depth, 2001', '450 mm', 'S18'], ['Depth drawn', '450 mm; 360 mm outboard; 200 mm in row 11', a], ['Toroidal width drawn', '20° inboard, 10° outboard', 'S18'], ['Water channels', 'Omitted', a]], 'The angular widths follow the 2001 layout. Rows 14 and 15 sit between the equatorial ports. The real blocks have cut-outs for the in-vessel coils. Here the outboard blocks are thinner instead.');
+  sheet('blanket', 'Shield blocks', [['Material, 2001', 'Steel, 316L(N)-IG', 'S18'], ['Module depth, 2001', '450 mm', 'S18'], ['Depth drawn', '450 mm; 360 mm outboard; 200 mm in row 11', a], ['Toroidal width drawn', '20° inboard, 10° outboard', 'S18'], ['Water channels', 'Omitted', a]], 'The angular widths follow the 2001 layout. Rows 14 and 15 sit between the equatorial ports. The real blocks have cut-outs for the in-vessel coils. Here the outboard blocks are thinner instead.');
   sheet('blanket', 'Flexible supports', [['Fixings per block', '4', ['S19', 'S18']], ['Material, 2001', 'Titanium alloy cartridge, Inconel bolt', 'S18'], ['Drawn size', '110 mm across', a]], 'The supports carry pull and push but bend sideways when the block warms up. They show when the blanket is inspected.');
 
   part('divertor', 'Divertor', 'inside', 54, '#4e6a86', 'The divertor is the exhaust of the machine. Its targets catch the particles and heat that leave the plasma at the bottom, and gas is pumped away below them.', [
     ['Cassettes', '54', ['S20', 'S25']], ['Cassette size', '3.6 m long, 2.5 m high', 'S20'], ['Cassette mass', '8.2 t', 'S20'], ['Mass, other public figure', 'About 10 t', 'S25'], ['Steady heat flux', '10 MW/m²', ['S25', 'S22']], ['Slow transients', '20 MW/m²', ['S25', 'S22']],
     ['Cooling water', '4 MPa, 70 °C', ['S22', 'S26']], ['Units per outer target', '22', ['S21', 'S22']], ['Units per inner target', null, u], ['Section drawn', 'Read off 2001 figures', [ph, 'S5', 'S37']],
   ], 'Every cassette covers 360° ÷ 54 = 6.67°. Three cassettes fit between neighbouring toroidal field coils. The sources disagree on the mass.', 'photo');
-  sheet('divertor', 'Cassette body', [['Installed through', '3 lower ports', 'S20'], ['Gap to the vessel drawn', 'About 0.1 m', a], ['Water channels', 'Omitted', a]], 'Robots push each cassette in through a lower port and slide it along toroidal rails to its place. The rails and locking parts are not drawn.');
+  sheet('divertor', 'Cassette body', [['Installed through', '3 of the 9 lower ports', 'S28'], ['Gap to the vessel drawn', 'About 0.1 m', a], ['Water channels', 'Omitted', a]], 'Robots push each cassette in through a lower port and slide it along toroidal rails to its place. The rails and locking parts are not drawn.');
   sheet('divertor', 'Target supports', [['Material', 'Steel', 'S20'], ['Thickness drawn', '94 mm', a]], 'Legs on every plasma-facing unit are pinned to this structure. The legs are not drawn.');
   sheet('divertor', 'Dome tiles', [['Armour', 'Flat tungsten tiles', 'S20'], ['Tile size', 'About 25 × 25 × 8 mm', 'S20'], ['Tile joints', 'Omitted', a]], 'The dome shields the pumping opening below it from the plasma.');
   sheet('divertor', 'Dome heat sink', [['Cooling type', 'Hypervapotron: a finned, water-cooled plate', 'S20'], ['Drawn thickness', '56 mm', a]], 'The fins and channels are not drawn.');
@@ -84,7 +84,7 @@
   part('ivc', 'In-vessel coils', 'inside', 29, '#b8653f', 'These water-cooled copper coils sit behind the blanket. They keep the plasma at the right height and calm bursts at its edge.', [
     ['Edge (ELM) coils', '27: three in each of nine sectors', ['S1', 'S3']], ['Vertical stability (VS) coils', '2 rings', ['S1', 'S3']], ['Turns', '6 per ELM coil, 4 per VS coil', 'S1'], ['Conductor', '59 mm across, mineral insulated', 'S1'], ['VS ring positions', 'From an equilibrium model', 'S8'], ['ELM coil corners', null, u],
   ], 'The VS rings carry current in opposite directions, which pushes the plasma up or down.', 'assumed');
-  sheet('ivc', 'ELM turns', [['Shape', 'Window frame with six turns', 'S1'], ['Drawn outline', 'Fitted between and around the ports', a], ['Drawn section', '62 × 360 mm, one band', a]], 'The six turns are shown as one band.');
+  sheet('ivc', 'ELM turns', [['Shape', 'Window frame with six turns', 'S1'], ['Drawn outline', 'Fitted around the ports; two are narrower beside the neutral beams', a], ['Drawn section', '62 × 360 mm, one band', a]], 'The six turns are shown as one band.');
   sheet('ivc', 'VS turns', [['Conductor', 'Copper tube in a steel jacket', 'S1'], ['Copper wall', '6.05 mm', 'S1'], ['Peak current per turn', '60 kA', 'S1']], 'Four conductors run side by side round the machine.');
 
   // ---------- Vacuum vessel ----------
@@ -110,7 +110,7 @@
     ['Temperature', '80 to 100 K', 'S11'], ['Surface', 'Silver-coated or polished steel', 'S11'], ['Panels', '27: three per sector', ['S35', 'S34']], ['Shield area, all shields', 'About 5,000 m²', 'S11'], ['Inboard gap from vessel to coils, 2001', '144 mm', 'S32'], ['Outboard contour', null, u],
   ], 'Its cooling pipes had to be replaced after stress corrosion cracks were found in 2022.', 'assumed');
   sheet('vvts', 'Inboard panel', [['Thickness', '20 mm', 'S33'], ['Width', '40° in one piece', 'S35'], ['Cooling tubes', '13.5 mm across, omitted', 'S33']], 'The panel was drawn half-way between the vessel and the coils.');
-  sheet('vvts', 'Outboard panels', [['Width', 'Two halves of 20°', 'S35'], ['Port shrouds', 'Omitted', a]], 'Two halves close around the vessel sector on the assembly tool.');
+  sheet('vvts', 'Outboard panels', [['Width drawn', 'Two halves of 20°', d], ['Port shrouds', 'Omitted', a]], 'Two halves close around the vessel sector on the assembly tool.');
 
   part('cryopumps', 'Torus cryopumps', 'boundary', 6, '#7a9aa0', 'These pumps freeze exhaust gas onto very cold surfaces. They empty the vessel and carry away helium ash.', [['Number', '6', 'S26'], ['Level', 'Lower ports', ['S26', 'S31']], ['Which lower ports', null, u], ['Pump size', null, u]], 'Six of the nine lower ports are drawn with a pump, and three stay free for the robots that install cassettes.', 'assumed');
   sheet('cryopumps', 'Pump housing', [['Size', 'Schematic, 1.24 m across', a]], 'The housing sits in the lower port duct.');
@@ -129,7 +129,7 @@
   sheet('tf', 'Conductor turns', [['Jacket, 2001', '43.4 mm round steel tube', 'S2'], ['Inside', 'Cable with a central helium channel', 'S2'], ['Shown', 'One face of each plate', a]], 'The rings show how the conductor lies in its groove. The real turns form a spiral.');
   sheet('tf', 'Ring flanges', [['Function', 'Take the pull of the pre-compression rings', 'S1'], ['Shape', 'Schematic', a]], 'The studs between ring and flange are not drawn.');
   sheet('tf', 'Intercoil structures', [['Places', 'Four around the outside', 'S2'], ['Position', 'Read off a 2001 figure', [ph, 'S5']], ['Joints', 'Omitted', a]], 'These panels lock neighbouring coils together against twisting forces.');
-  sheet('tf', 'Gravity support', [['Flexible plates', '21, each 30 mm thick', ['S1', 'S2']], ['Height', '2.65 m', ['S1', 'S7']], ['Position, 2001', 'R about 10.65 m', [ph, 'S5']], ['Plate width', 'Schematic', a]], 'The stack bends as the coil shrinks on cooling and still carries its weight.');
+  sheet('tf', 'Gravity support', [['Flexible plates', '21, each 30 mm thick', ['S1', 'S2']], ['Height', '2.65 m', 'S7'], ['Position, 2001', 'R about 10.65 m', [ph, 'S5']], ['Plate width', 'Schematic', a]], 'The stack bends as the coil shrinks on cooling and still carries its weight.');
 
   part('pf', 'Poloidal field coils', 'field', 6, '#7f8fc0', 'Six ring coils outside the toroidal field coils shape the plasma and keep it in place.', [
     ['Coils', '6', ['S1', 'S3']], ['Superconductor', 'Nb–Ti', ['S1', 'S3']], ['Peak field', '6 T', 'S3'], ['Stored energy', '4 GJ', 'S3'], ['Largest coil', 'PF3: 24.7 m, 384 t', 'S39'], ['Positions and sections', 'From an equilibrium model', 'S8'], ['Positions in an ITER document', null, u],
@@ -149,13 +149,13 @@
   part('cc', 'Correction coils', 'field', 18, '#c2753d', 'These slim coils cancel small errors in the field that come from tolerances in the big magnets.', [
     ['Coils', '18: six top, six side, six bottom', ['S1', 'S3']], ['Superconductor', 'Nb–Ti', 'S1'], ['Current per turn', '10 kA', ['S3', 'S36']], ['Side coil size', '7.2 × 8.4 m', 'S1'], ['Side coil curve', '11.287 m radius', 'S1'], ['Radius and height of the top and bottom coils', null, u],
   ], 'Opposite coils in a set carry opposite currents.', 'assumed');
-  sheet('cc', 'Coil case', [['Material', '20 mm steel, 316LN', 'S1'], ['Drawn section', '144 × 233 mm, side coils 144 × 164 mm', ['S36', a]], ['Corners', 'Schematic', a]], 'The top and bottom coils were drawn in the space between the neighbouring ring coils.');
+  sheet('cc', 'Coil case', [['Material', '20 mm steel, 316LN', 'S1'], ['Section', '144 mm wide, 233 mm tall; side coils 164 × 144 mm', 'S36'], ['Corners', 'Schematic', a]], 'The top and bottom coils were drawn in the space between the neighbouring ring coils.');
   sheet('cc', 'Winding', [['Top and bottom', '32 turns', ['S1', 'S36']], ['Side', '20 turns', ['S1', 'S36']]], 'The winding fills the case.');
 
   part('pcr', 'Pre-compression rings', 'field', 6, '#d59a48', 'Strong glass-fibre rings pull the toroidal field coils inward at the top and bottom, which keeps them pressed together.', [
     ['Rings', '3 on top, 3 below', ['S1', 'S9']], ['Inner diameter', '5 m', 'S10'], ['Mass of one ring', 'About 3 t', 'S10'], ['Force on each coil', '7,000 t inward, all rings', 'S9'], ['Ring section', null, u],
   ], 'Ten rings were made: six to install, three spares stored below the machine, and one more spare for the top.', 'assumed');
-  sheet('pcr', 'Glass-fibre ring', [['Material', 'Glass-fibre composite', ['S1', 'S9']], ['Drawn section', '280 × 270 mm', a]], 'Glass fibre is strong and does not conduct, so no currents flow in the rings.');
+  sheet('pcr', 'Glass-fibre ring', [['Material', 'Glass-fibre composite', ['S1', 'S10']], ['Drawn section', '280 × 270 mm', a]], 'Glass fibre is strong and does not conduct, so no currents flow in the rings.');
 
   // ---------- Cryostat and heating ----------
   part('heating', 'Heating', 'outside', 9, '#aa8045', 'Three systems heat the plasma: beams of fast atoms, and two kinds of radio waves.', [
@@ -164,10 +164,10 @@
   sheet('heating', 'Antenna plug', [['Port', 'One equatorial port', 'S29'], ['Port chosen here', 'Number 13 in 2001, at a drawn angle', ['S6', a]]], 'The plug carries the antenna and shields the port.');
   sheet('heating', 'Current straps', [['Number drawn', '8', a]], 'Radio-frequency current in the straps launches a wave that heats the ions.');
   sheet('heating', 'Faraday screen', [['Bars drawn', '22', a]], 'The bars protect the straps and let only the useful wave through.');
-  sheet('heating', 'Launcher plug', [['Launchers', 'One or two equatorial, three or four upper', 'S29'], ['Drawn', 'One equatorial, four upper', a]], 'Waves from gyrotrons, 1 MW each, arrive through waveguides.');
+  sheet('heating', 'Launcher plug', [['Launchers', 'One or two equatorial, three or four upper', 'S29'], ['Drawn', 'One equatorial, four upper', a]], 'Waves from gyrotrons arrive through waveguides.');
   sheet('heating', 'Front shield', [['Openings', 'Three, schematic', a]], 'The shield blocks neutrons and lets the wave beams pass.');
   sheet('heating', 'Steering mirrors', [['Steering, 2001', 'Toroidal at the equatorial launcher', 'S15'], ['Shape', 'Schematic', a]], 'Mirrors aim the beams at the right place in the plasma. The steering direction was changed after 2001.');
-  sheet('heating', 'Beam openings', [['Steering', 'Poloidal at the upper launchers', 'S15'], ['Shape', 'Schematic', a]], 'The upper launchers aim at small regions where instabilities grow.');
+  sheet('heating', 'Beam openings', [['Steering, 2001', 'Poloidal at the upper launchers', 'S15'], ['Shape', 'Schematic', a]], 'The upper launchers aim at small regions where instabilities grow.');
   sheet('heating', 'Beam duct', [['Closest approach to the axis, 2001', '5.30 m', 'S15'], ['Duct exit, 2001', '582 × 1,360 mm', 'S15'], ['Downward tilt', 'Omitted', a], ['Third duct', 'Reserved for a later injector', ['S15', 'S29']]], 'The beams enter at a slant, along the plasma current. The injectors outside the cryostat are not drawn.');
   sheet('heating', 'Duct flange', [['Shape', 'Schematic', a]], 'The injector would join here.');
 
@@ -273,5 +273,7 @@
     tags: ['Tokamak', 'Superconducting', 'Under assembly'],
   };
   const HEADCARDS = [['plasma', 'Major radius', 'Major radius'], ['plasma', 'Plasma current', 'Plasma current'], ['tf', 'Peak field at the conductor', 'TF coil peak field'], ['cryostat', 'Size', 'Cryostat']];
-  root.MACHINE_DOCS = { VESSEL_VIEW, HEAD, HEADCARDS, SOURCES, GROUPS, PARTS, JOINS, ORDER, SUBMAP, SUBDOCS, GLOSSARY, NOT_DRAWN };
+  // Words people type that the page does not use.
+  const ALIASES = { tf: 'TF toroidal coil magnet', pf: 'PF poloidal ring coil magnet', cs: 'CS solenoid magnet', cc: 'CC magnet', pcr: 'PCR', divertor: 'PFU plasma-facing unit exhaust', blanket: 'FW first wall', vessel: 'VV', heating: 'ECRH ICRH NBI EC IC NB antenna', ivc: 'ELM VS coil', vvts: 'VVTS', cts: 'CTS', cryopumps: 'vacuum pump' };
+  root.MACHINE_DOCS = { ALIASES, VESSEL_VIEW, HEAD, HEADCARDS, SOURCES, GROUPS, PARTS, JOINS, ORDER, SUBMAP, SUBDOCS, GLOSSARY, NOT_DRAWN };
 })(globalThis);
