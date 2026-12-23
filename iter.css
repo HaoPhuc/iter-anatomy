@@ -207,3 +207,5 @@
 .workbench #inspPanel[data-tab=machine] .machine-sub .maker{max-width:calc(100% - 158px)}
 /* Phone: stepper, take apart, ghost, sheets and Done fit on one row. */
 @media (max-width:480px){.workbench #isobar #gPieces button{padding-inline:4px;min-width:30px}.workbench #isobar #gPieces #bAll{min-width:3.2em}.workbench #isobar{gap:4px}}
+/* Touch: the spread slider keeps its 44 px target inside its own row. */
+@media (pointer:coarse){#toolbar #rowExplore #spreadWrap:not([hidden]){height:44px}}

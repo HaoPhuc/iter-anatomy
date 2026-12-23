@@ -1,0 +1,124 @@
+{
+  "accent": "#7fd6a4",
+  "keyFigure": [
+    "6.2 m",
+    "major radius"
+  ],
+  "lawson": {
+    "label": "ITER (projected, not achieved)",
+    "date": "2039",
+    "projected": true,
+    "ionTemperature_keV": 20,
+    "ionDensity_m3": 1e+20,
+    "confinementTime_s": 3.7,
+    "nTau_m3s": 3.7e+20,
+    "tripleProduct_keVm3s": 7.4e+21,
+    "source": "S. E. Wurzel and S. C. Hsu, Continuing progress toward fusion energy breakeven and gain as measured against the Lawson criteria (2025), Table I, ITER row, PDF page 6",
+    "url": "https://arxiv.org/abs/2505.03834",
+    "note": "ITER has made no plasma. Draw this point with a different mark from measured shots."
+  },
+  "families": [
+    {
+      "code": "Study 05",
+      "name": "Burning-Plasma Tokamak",
+      "deviceName": "ITER",
+      "topology": "spherical",
+      "fieldTag": "Diverted tokamak · X-point separatrix",
+      "accent": "#7fd6a4",
+      "keyFigure": [
+        "6.2 m",
+        "major radius"
+      ],
+      "hero": "/heroes/hero-iter-cutaway.webp",
+      "heroSmall": "/heroes/hero-iter-cutaway-900.webp",
+      "heroThumb": "/heroes/hero-iter-cutaway-240.webp",
+      "heroAlt": "ITER tokamak cut open to show the pink plasma inside the blanket, vacuum vessel, superconducting coils and cryostat",
+      "heroCaption": "ITER · Burning-plasma tokamak",
+      "status": "Live",
+      "live": true,
+      "external": false,
+      "href": "/devices/iter/index.html",
+      "actionLabel": "Open 3D study",
+      "summary": "International tokamak under assembly in France, designed for 500 MW of fusion power at Q ≥ 10. The study opens its 18 toroidal field coils, central solenoid, blanket, 54 divertor cassettes and cryostat. Shapes are traced from the published 2001 design."
+    }
+  ],
+  "devices": [
+    {
+      "id": "iter",
+      "name": "ITER",
+      "kind": "Burning-plasma tokamak",
+      "topology": "spherical",
+      "status": "available",
+      "description": "Offline anatomy of ITER, under assembly in Saint-Paul-lez-Durance, France. Open the cutaway, explode the coils and the vessel, take a divertor cassette apart, and look inside one plasma-facing unit. Every value carries its source. Reference only.",
+      "repo": null,
+      "ref": "main",
+      "entry": "index.html",
+      "exclude": [
+        "README.md",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "STATUS.md",
+        "ITER.html",
+        "checks",
+        "hub",
+        "research",
+        "out",
+        "private",
+        ".gitignore"
+      ],
+      "thumb": "/heroes/iter-cutaway.webp",
+      "thumbLabel": "ITER cutaway showing the plasma, vacuum vessel, coils and cryostat",
+      "views": {
+        "cutaway": {
+          "src": "/heroes/iter-cutaway.webp",
+          "label": "Cutaway",
+          "caption": "One third of the machine opened, from the cryostat to the plasma."
+        },
+        "exploded": {
+          "src": "/heroes/iter-exploded.webp",
+          "label": "Exploded",
+          "caption": "Vessel, thermal shield, coils and ports moved apart. The cryostat is left out."
+        },
+        "detail": {
+          "src": "/heroes/iter-divertor.webp",
+          "label": "Divertor cassette",
+          "caption": "One of 54 cassettes: body, target supports, tungsten rows and dome. Schematic shapes."
+        }
+      },
+      "specs": [
+        [
+          "Major / minor radius",
+          "6.2 m / 2.0 m"
+        ],
+        [
+          "Plasma current",
+          "15 MA"
+        ],
+        [
+          "Field on axis",
+          "5.3 T · 18 Nb₃Sn coils"
+        ],
+        [
+          "Goal",
+          "500 MW fusion at Q ≥ 10"
+        ]
+      ],
+      "links": []
+    }
+  ],
+  "files": {
+    "public/heroes": [
+      "hero-iter-cutaway.webp",
+      "hero-iter-cutaway-900.webp",
+      "hero-iter-cutaway-240.webp",
+      "iter-cutaway.webp",
+      "iter-exploded.webp",
+      "iter-divertor.webp"
+    ]
+  },
+  "integrationNotes": [
+    "The page is not deployed or in the hub yet: status Live applies once the integration session has added it.",
+    "The code Study 05 is a proposal: the hub decides the order.",
+    "topology spherical is the hub key of its tokamak drawing."
+  ]
+}

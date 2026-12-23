@@ -1501,7 +1501,7 @@
   #toolbar .zoompair svg { width: 16px; height: 16px; }
   #toolbar .vmenu { left: auto; right: 0; top: calc(100% + 12px); bottom: auto; transform: none; z-index: 8; background: var(--tool-bg); border-color: var(--tool-line); border-radius: var(--r); max-height: var(--view-menu-height); overflow-y: auto; }
   #toolbar .turn { display: none; }
-  #toolbar .slide { flex-direction: column; align-items: stretch; justify-content: center; gap: 7px; height: 43px; padding: 0 6px 0 4px; font: 500 11.5px/1 var(--sans); color: var(--ink); border: 0; }
+  #toolbar .slide { flex-direction: column; align-items: stretch; justify-content: center; gap: 7px; height: 43px; padding: 0 6px 0 4px; font: 500 12px/1 var(--sans); color: var(--ink); border: 0; }
   #toolbar #spreadWrap[hidden] { display: flex; }
   #toolbar #spreadWrap[hidden] :is(.sl-head, input) { opacity: 0.5; }
   #toolbar #spreadWrap[hidden] { pointer-events: none; }

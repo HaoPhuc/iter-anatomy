@@ -346,7 +346,7 @@
       const tubeG = merge([tubeRun(mir(halfRing(V0.od / 2, V0.id / 2)), HALF.slice(0, OPEN - 12)), tubeRun(ringS(V0.od / 2, V0.id / 2), [...HALF.slice(OPEN - 12), ...FULL])]);
       const cuG = merge([tubeRun(mir(halfRing(hole, V0.od / 2)), HALF.slice(0, OPEN - 6)), tubeRun(ringS(hole, V0.od / 2), [...HALF.slice(OPEN - 6), ...FULL])]);
       const blockG = extr(whole, V0.block), halfG = extr(mir(cutBlock), V0.block);
-      const O1 = V(-0.75, 0, 0.9), I1 = V(0.4, 0, 0.9);
+      const O1 = V(0.3, 0, 1.2), I1 = V(-0.5, 0, 1.75); // up and away from the dome
       for (let i = 0; i < V0.n; i++) {
         const az = step * (i + 0.5), pc = piece('divertor', `Cassette ${i + 1}`, az, V(0, 0, -5), { front: inWedge(az, 10), detach: V(0, 0, 0) });
         add(pc, bodyG, 'steel2', 'Cassette body', V(0, 0, -0.5));
