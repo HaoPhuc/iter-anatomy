@@ -205,12 +205,12 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 const announce = (text) => { $('status').textContent = text; };
 const partById = new Map(DOCS.PARTS.map((p) => [p.id, p]));
 const srcById = new Map(DOCS.SOURCES.map((s) => [s.id, s]));
-const slug = (t) => String(t).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const slug = (t) => String(t).replace(/[−-](?=\d)/g, 'minus-').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
 // ---------- Evidence: every value carries a tag, and the page says what each tag means ----------
 const TAGS = { measured: 'Photo measurement', photo: 'Photo estimate', std: 'Standard reference', derived: 'Derived', assumed: 'Assumed', awaiting: 'Awaiting owner data', verify: 'To verify' };
 const TAG_KEY = { measured: 'measured on a photo whose scale was fitted to parts of known size (method in MEASUREMENTS.md)', photo: 'estimated from photographs', std: 'follows from a published standard; the machine\'s own part is not published',
-  derived: 'worked out from tagged values', assumed: 'picked for the drawing; the real part may differ', awaiting: 'no source gives it; the owner has been asked',
+  derived: 'worked out from tagged values', assumed: 'picked for the drawing; the real part may differ', awaiting: 'no open source that was read gives it',
   verify: 'drafted (or the starter\'s demonstration value) and not yet read on its source; must not survive into a shared page' };
 const tagLabel = (t) => (srcById.has(t) ? `Published · ${t}` : TAGS[t] || t);
 // A tag is a source id, an evidence word, or a list of them (['S7', 'verify'] while a drafted value waits to be read).
@@ -988,7 +988,8 @@ function zoomAt(f, cx = W / 2, cy = H / 2) { // zoom toward a point of the view,
 }
 
 // ---------- Where things go: explode, inspect lift, take apart and its steps ----------
-const stepsOf = (part) => DOCS.ORDER[part]?.steps || [];
+// Pieces of one part differ: skip the steps that take nothing off the piece in view.
+const stepsOf = (part) => { const l = DOCS.ORDER[part]?.steps || [], pc = iso.part === part && iso.focus; return pc ? l.filter((s) => pc.children.some((m) => s.subs.includes(m.userData.sub))) : l; };
 const takenApart = (pc) => iso.apart && iso.part === pc.userData.part && iso.focus === pc;
 function subOff(pc, sub) {
   if (!takenApart(pc)) return 0;
@@ -1130,6 +1131,7 @@ function inspect(id, focus = null, o = {}) {
 function endInspect() {
   if (!iso.part) return;
   keptBy.set(iso.part, iso.pins);
+  if(iso.unit&&iso.unitFrom){Object.assign(goal,iso.unitFrom);iso.unitFrom=null}
   const was = iso.part;state.selPiece=iso.focus;iso.unit=0;
   Object.assign(iso, { part: null, focus: null, apart: false, step: null, pins: [], hot: null, history: [] });
   state.select = was;
@@ -1171,7 +1173,8 @@ function setApart(on) {
 function setUnit(n){
  if(iso.part!==UNIT.part)return;
  if(n&&!iso.focus){const {dir}=basis(goal.az,goal.el);iso.focus=piecesOf.get(UNIT.part).reduce((a,b)=>a.userData.restBox.getCenter(new V3()).dot(dir)>b.userData.restBox.getCenter(new V3()).dot(dir)?a:b)}
- if(n&&!iso.unit&&iso.focus){goal.az=iso.focus.userData.az+UNIT.az;goal.el=UNIT.el} // look along the torus at the cut face
+ if(n&&!iso.unit&&iso.focus){iso.unitFrom={az:goal.az,el:goal.el};goal.az=iso.focus.userData.az+UNIT.az;goal.el=UNIT.el} // look along the torus at the cut face
+ if(!n&&iso.unit&&iso.unitFrom){Object.assign(goal,iso.unitFrom);iso.unitFrom=null}
  iso.unit=clamp(Math.round(n),0,UNIT.count);iso.apart=false;iso.step=null;
  for(const m of solids)if(m.userData.mode==='unit')m.rotation.z=dev.angleOf(iso.unit-1)*DEG;
  refreshPieces();refreshLit();renderIsobar();renderRecord();frameIsolated(.85);
@@ -1555,7 +1558,7 @@ function initWorkspace(){
  };
  $('bRotate').onclick=()=>{rotating=!rotating;$('bRotate').title=(rotating?'Stop':'Start')+' automatic rotation';$('bRotate').setAttribute('aria-pressed',rotating)};
  $('bAxis').onclick=()=>{axis=!axis;$('bAxis').setAttribute('aria-pressed',axis);};
- $('bLegend').onclick=()=>openDialog('Material key',...[['steel','Stainless steel'],['cryo','Cryostat steel'],['shield','Silver-coated thermal shield'],['blue','Coil case steel'],['bronze','Nb₃Sn winding'],['nbti','Nb-Ti winding'],['tungsten','Tungsten'],['copper','Copper alloy'],['plasma','Plasma']].map(([tone,name])=>{
+ $('bLegend').onclick=()=>openDialog('Material key',...[['steel','Steel shells, ducts and plates'],['steel2','Steel cases and blocks'],['blue','Steel plugs and supports'],['cryo','Cryostat steel'],['shield','Thermal shield'],['bronze','Nb₃Sn winding'],['nbti','Nb–Ti winding'],['tungsten','Tungsten'],['copper','Copper and copper alloy'],['gold','Fittings: bellows, supports, mirrors, rings'],['teal','In-wall shielding, swirl tape'],['plasma','Plasma']].map(([tone,name])=>{
   const row=el('p','',name);row.style.borderLeft='12px solid '+TONES[tone];row.style.paddingLeft='10px';return row
  }));
  $('bSettings').onclick=()=>{
@@ -1576,7 +1579,9 @@ function setupInput(){
   const execute=()=>{
    const q=input.value.toLowerCase().replace(/[.!?]/g,'').trim();
    const part=q.replace(/^(inspect|show|select) (the )?/,'');
-   const p=DOCS.PARTS.find(p=>part.length>=3&&p.name.toLowerCase().includes(part));
+   // The closest name wins: "vessel" is the vacuum vessel, not the in-vessel coils.
+   const rank=n=>n===part?0:n.endsWith(' '+part)?1:n.startsWith(part)?2:(' '+n).includes(' '+part)?3:n.includes(part)?4:9;
+   const p=part.length>=3&&DOCS.PARTS.map(p=>[rank(p.name.toLowerCase()),p]).filter(([r])=>r<9).sort((a,b)=>a[0]-b[0])[0]?.[1];
    if(p){$('dialog').close();if(q.startsWith('select ')){endInspect();select(p.id)}else inspect(p.id);return}
    if(Object.hasOwn(actions,q)&&$(actions[q]).getClientRects().length){$('dialog').close();$(actions[q]).click();return}
    note.textContent='Try a component name or a visible diagram control.';

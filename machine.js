@@ -18,7 +18,7 @@
       PF5: { r: 8.3908, z: -6.7269, w: 0.8125, h: 0.9538, clamps: 18 }, PF6: { r: 4.334, z: -7.4665, w: 1.559, h: 1.1075, clamps: 9 }, // clamps S1
     },
     cs: { ri: 1.329, ro: 2.063, h: 2.12, z: [-5.415, -3.245, -1.075, 1.095, 3.265, 5.435], z0: -6.475, z1: 6.495, bottom: -8.9, top: 9.1 }, // S8; 18 m with structure S3
-    cc: { r: 11.287, z0: -3, z1: 4.2, span: 40 }, // S1: radius and 7.2 m; the rest is a drawing choice
+    cc: { r: 11.287, z0: -3, z1: 4.2, span: 41.9 }, // S1: radius, 7.2 m high and 8.4 m along the arc
     pcr: { ri: 2.5, ro: 2.78, h: 0.27, z: [6.25, 6.6, 6.95] }, // inner diameter S10, three and three S1
     // Vessel faces, photo of S12 figure 2.2-3 (2001). Inboard radii printed there.
     vessel: {
@@ -36,7 +36,7 @@
     },
     // First-wall line, photo (S5 cross-section). 0: inboard foot, 18: outboard foot. Rows 1-6, 7-10 and 11-18 (S17).
     wall: [[4.36, -2.44], [4.05, -1.29], [4.05, -0.35], [4.05, 0.59], [4.05, 1.53], [4.05, 2.47], [4.05, 3.41], [4.45, 4.2], [5.1, 4.63], [5.92, 4.44], [6.6, 3.9], [7.27, 3.29], [7.81, 2.55], [8.22, 1.75], [8.42, 0.6], [8.22, -0.51], [7.82, -1.48], [7.2, -2.24], [6.42, -3.02]],
-    panel: 0.081, module: 0.45, // S18 (2001)
+    panel: 0.081, module: 0.45, moduleOut: 0.36, moduleRow11: 0.2, // S18 (2001)
     divertor: {
       n: 54, rows: 22, blocks: 145, block: 0.012, gap: 0.0004, w: 0.028, h: 0.026, front: 0.007, cu: 0.001, od: 0.015, id: 0.012, tapeW: 0.0119, tape: 0.001, pitch: 0.024, // S20-S24, S27
       innerRows: 16, // as many 28 mm rows as fit at the inner target
@@ -110,7 +110,7 @@
     // ---------- Vacuum vessel: nine 40° sectors ----------
     const vOut = smooth(K.ccw(D.vessel.outer), 110), vIn = smooth(K.ccw(D.vessel.inner), 110), sectors = seq(9, (i) => 20 + 40 * i);
     const innerWall = offset(vIn, D.vessel.t);
-    const shieldOut = polar(offset(vOut, -D.vessel.t), 44), shieldIn = polar(innerWall, 44);
+    const shieldOut = polar(offset(vOut, -D.vessel.t), 88), shieldIn = polar(innerWall, 88);
     for (const [i, c] of sectors.entries()) {
       const front = inWedge(c), pc = piece('vessel', `Sector at ${c}°`, c, V(9, 0, 0), { front });
       const o = { step: 4, edges: edgesFor(c, 0), hole: (r, z, a) => openAt(0, 0)(r, z, a + c) };
@@ -210,7 +210,7 @@
         const az = T.a0 + 20 * i, pc = piece('tf', `Coil at ${norm(az)}°`, az, V(17, 0, 0), { front: inWedge(az) });
         add(pc, caseG, 'steel2', 'Case U-section');
         add(pc, cover, 'steel2', 'Case cover plate', V(0, 4.6, 0));
-        plates.forEach((g, j) => { const ex = V(0, 0.9 + j * 0.45, 0); add(pc, g, 'steel', 'Radial plates', ex, 'inner'); add(pc, turns[j], 'gold', 'Conductor turns', ex, 'inner'); });
+        plates.forEach((g, j) => { const ex = V(0, 0.9 + j * 0.45, 0); add(pc, g, 'steel', 'Radial plates', ex, 'inner'); add(pc, turns[j], 'bronze', 'Conductor turns', ex, 'inner'); });
         add(pc, flange, 'steel2', 'Ring flanges');
         add(pc, ois, 'blue', 'Intercoil structures');
         add(pc, foot, 'bolt', 'Gravity support', V(0, 0, -2.2));
@@ -228,7 +228,7 @@
       const C = D.cs, names = ['CS3 lower', 'CS2 lower', 'CS1 lower', 'CS1 upper', 'CS2 upper', 'CS3 upper'], pan = C.h / 40;
       names.forEach((n, m) => {
         const pc = piece('cs', n, 0, V(0, 0, (m - 2.5) * 1.2), { detach: V(0, 0, (m - 2.5) * 0.5) }); let z = C.z[m] - C.h / 2;
-        [6, 6, 6, 4, 6, 6, 6].forEach((k, j) => { add(pc, arc(box2(C.ri, C.ro, z + 0.008, z + k * pan - 0.008), 0, 360, 5), 'copper', k === 6 ? 'Six-pancake units' : 'Four-pancake unit', V(0, 0, (j - 3) * 0.42)); z += k * pan; });
+        [6, 6, 6, 4, 6, 6, 6].forEach((k, j) => { add(pc, arc(box2(C.ri, C.ro, z + 0.008, z + k * pan - 0.008), 0, 360, 5), 'bronze', k === 6 ? 'Six-pancake units' : 'Four-pancake unit', V(0, 0, (j - 3) * 0.42)); z += k * pan; });
       });
       const pc = piece('cs', 'Pre-compression structure', 0, V(0, 0, 0), { detach: V(4.8, 0, 0) });
       const plate = (r, n, off, da) => merge(seq(n, (i) => arc(box2(r, r + 0.045, C.z0 - 0.9, C.z1 + 0.9), off + 360 / n * i - da / 2, da, 4)));
@@ -263,11 +263,11 @@
       const C = D.cc, loop = (pts, nrm, a, b) => bar(pts, nrm, a, b, true);
       // A loop in (angle, u) with rounded corners.
       const path = (a0, a1, u0, u1, ra, ru) => { const o = []; const arcTo = (ca, cu, s) => { for (let i = 0; i <= 4; i++) { const t = (s + i / 4) * Math.PI / 2; o.push([ca + ra * Math.cos(t), cu + ru * Math.sin(t)]); } }; arcTo(a1 - ra, u1 - ru, 0); for (let i = 1; i < 10; i++) o.push([a1 - ra + (a0 - a1 + 2 * ra) * i / 10, u1]); arcTo(a0 + ra, u1 - ru, 1); arcTo(a0 + ra, u0 + ru, 2); for (let i = 1; i < 10; i++) o.push([a0 + ra + (a1 - a0 - 2 * ra) * i / 10, u0]); arcTo(a1 - ra, u0 + ru, 3); return o; };
-      const flat = (z) => { const p = path(-28, 28, 4.68, 7.42, 5, 0.45).map(([a, r]) => V(r * Math.cos(a * DEG), r * Math.sin(a * DEG), z)); return [p, p.map(() => V(0, 0, 1))]; };
+      const flat = (z) => { const p = path(-28, 28, z > 0 ? 4.68 : 5.3, 7.42, 5, 0.45).map(([a, r]) => V(r * Math.cos(a * DEG), r * Math.sin(a * DEG), z)); return [p, p.map(() => V(0, 0, 1))]; };
       const curved = () => { const q = path(-C.span / 2, C.span / 2, C.z0, C.z1, 3, 0.55); return [q.map(([a, z]) => V(C.r * Math.cos(a * DEG), C.r * Math.sin(a * DEG), z)), q.map(([a]) => V(Math.cos(a * DEG), Math.sin(a * DEG), 0))]; };
       for (const [name, zz, up, w] of [['Top', 7, 17, [0.144, 0.233]], ['Side', null, 0, [0.144, 0.164]], ['Bottom', -7.03, -9, [0.144, 0.233]]]) {
         const [p, n] = zz === null ? curved() : flat(zz), g = loop(p, n, w[0], w[1]), inner = loop(p.map((q, i) => q.clone().addScaledVector(n[i], 0.004)), n, w[0] - 0.03, w[1] - 0.04);
-        for (let i = 0; i < 6; i++) { const a = 30 + 60 * i, pc = piece('cc', `${name} coil at ${norm(a)}°`, a, V(zz === null ? 17 : 0, 0, up), { front: inWedge(a) }); add(pc, g, 'copper', 'Coil case'); add(pc, inner, 'nbti', 'Winding', V(zz === null ? 0.9 : 0, 0, Math.sign(up) * 0.9), 'inner'); }
+        for (let i = 0; i < 6; i++) { const a = 30 + 60 * i, pc = piece('cc', `${name} coil at ${norm(a)}°`, a, V(zz === null ? 17 : 0, 0, up), { front: inWedge(a) }); add(pc, g, 'blue', 'Coil case'); add(pc, inner, 'nbti', 'Winding', V(zz === null ? 0.9 : 0, 0, Math.sign(up) * 0.9), 'inner'); }
       }
     }
 
@@ -275,9 +275,11 @@
     {
       const L = D.wall, n = K.normals(L, false).map(([x, z]) => [-x, -z]), dir = [L[1][0] - L[0][0], 0][0] < 0 ? 1 : -1; // away from the plasma
       const out = (i, d) => { const s = Math.abs(n[i][0]) > 1e-9 && (L[i][0] - 6.2) * n[i][0] + (L[i][1] - 0.6) * n[i][1] < 0 ? -1 : 1; return [L[i][0] + s * n[i][0] * d, L[i][1] + s * n[i][1] * d]; };
+      // Without the real cut-outs: outboard blocks are thinner to clear the in-vessel coils, row 11 to clear the port plugs.
       const rows = seq(18, (i) => {
+        const M = i === 10 ? D.moduleRow11 : i > 10 ? D.moduleOut : D.module;
         const g = 0.008, e = [L[i + 1][0] - L[i][0], L[i + 1][1] - L[i][1]], l = Math.hypot(...e), t = [e[0] / l * g, e[1] / l * g], A = (d) => { const p = out(i, d); return [p[0] + t[0], p[1] + t[1]]; }, B = (d) => { const p = out(i + 1, d); return [p[0] - t[0], p[1] - t[1]]; };
-        return { panel: [A(0), B(0), B(D.panel - 0.006), A(D.panel - 0.006)], block: [A(D.panel + 0.006), B(D.panel + 0.006), B(D.module), A(D.module)], group: i < 6 ? 0 : i < 10 ? 1 : 2, mid: [(out(i, 0)[0] + out(i + 1, 0)[0]) / 2, (out(i, 0)[1] + out(i + 1, 0)[1]) / 2], back: [(out(i, D.module)[0] + out(i + 1, D.module)[0]) / 2, (out(i, D.module)[1] + out(i + 1, D.module)[1]) / 2] };
+        return { panel: [A(0), B(0), B(D.panel - 0.006), A(D.panel - 0.006)], block: [A(D.panel + 0.006), B(D.panel + 0.006), B(M), A(M)], group: i < 6 ? 0 : i < 10 ? 1 : 2, mid: [(out(i, 0)[0] + out(i + 1, 0)[0]) / 2, (out(i, 0)[1] + out(i + 1, 0)[1]) / 2], back: [(out(i, M)[0] + out(i + 1, M)[0]) / 2, (out(i, M)[1] + out(i + 1, M)[1]) / 2] };
       });
       // Toroidal places of the modules of one row: [centre, width] in degrees.
       const around = (i) => {
@@ -305,11 +307,12 @@
         add(pc, ring(D.open.to, 240), 'copper', 'VS turns', mark, 'back'); add(pc, ring(D.open.from, 120), 'copper', 'VS turns', mark, 'front');
       }
       // Three window-frame coils per sector, on the vessel wall behind the blanket.
-      const near = (z) => { const q = vIn.filter(([r]) => r > 6.5); return q.reduce((a, b) => (Math.abs(b[1] - z) < Math.abs(a[1] - z) ? b : a))[0]; };
+      const near = (z) => { for (let i = 0; i < vIn.length; i++) { const a = vIn[i], b = vIn[(i + 1) % vIn.length]; if (Math.min(a[0], b[0]) > 6 && (a[1] - z) * (b[1] - z) <= 0 && a[1] !== b[1]) { const f = (z - a[1]) / (b[1] - a[1]), l = Math.hypot(b[0] - a[0], b[1] - a[1]), nr = Math.abs(b[1] - a[1]) / l; return { r: a[0] + f * (b[0] - a[0]), nr, nz: (b[0] - a[0]) / (b[1] - a[1]) * -nr }; } } };
       for (const [n, z0, z1, w] of [['Upper', 2.2, 3.55, 15], ['Equatorial', -0.72, 1.96, 8.6], ['Lower', -2.25, -0.95, 15]]) {
-        const pts = [], m = 12; const P0 = (a, z) => { const r = near(z) - 0.075; return V(r * Math.cos(a * DEG), r * Math.sin(a * DEG), z); };
+        const pts = [], m = 12; const P0 = (a, z) => { const w = near(z), r = w.r - 0.075 * w.nr, h = z - 0.075 * w.nz; return V(r * Math.cos(a * DEG), r * Math.sin(a * DEG), h); };
+        const N0 = (a, z) => { const w = near(z); return V(w.nr * Math.cos(a * DEG), w.nr * Math.sin(a * DEG), w.nz); };
         for (let i = 0; i < m; i++) pts.push([-w + 2 * w * i / m, z0]); for (let i = 0; i < m; i++) pts.push([w, z0 + (z1 - z0) * i / m]); for (let i = 0; i < m; i++) pts.push([w - 2 * w * i / m, z1]); for (let i = 0; i < m; i++) pts.push([-w, z1 - (z1 - z0) * i / m]);
-        const p = pts.map(([a, z]) => P0(a, z)), g = bar(p, p.map((q) => V(q.x, q.y, 0).normalize()), 0.062, 0.36, true);
+        const p = pts.map(([a, z]) => P0(a, z)), g = bar(p, pts.map(([a, z]) => N0(a, z)), 0.062, 0.36, true);
         for (const c of sectors) add(piece('ivc', `${n} ELM coil at ${c}°`, c, V(2, 0, 0), { front: inWedge(c) }), g, 'copper', 'ELM turns');
       }
     }
@@ -385,7 +388,7 @@
       for (const az of EC) { pc = piece('heating', `Upper electron cyclotron launcher at ${az}°`, az, out); add(pc, up, 'blue', 'Launcher plug'); add(pc, merge([-0.14, 0.14].map((y) => box(0.05, 0.2, 0.16, 6.24, y, 4.16).applyMatrix4(new THREE.Matrix4()))), 'gold', 'Beam openings', V(-0.8, 0, -0.5)); }
       // Beam ducts, tangent to a circle of 5.3 m round the machine axis.
       for (const [i, az] of P.nb.entries()) {
-        const s = (r) => Math.sqrt(r * r - P.tangent ** 2), a = s(8.95), b = s(13.75), t = 0.05, w = P.nbW + 2 * t, h = P.nbH + 2 * t, z0 = 0.55;
+        const s = (r) => Math.sqrt(r * r - P.tangent ** 2), a = s(8.95), b = s(14.35), t = 0.05, w = P.nbW + 2 * t, h = P.nbH + 2 * t, z0 = 0.55;
         pc = piece('heating', i === 0 ? 'Neutral beam duct, reserved port' : `Neutral beam duct ${3 - i}`, az - 60, V(-6, 12, 0));
         const body = merge([box(w, b - a, t, P.tangent, (a + b) / 2, z0 + h / 2 - t / 2), box(w, b - a, t, P.tangent, (a + b) / 2, z0 - h / 2 + t / 2), box(t, b - a, h - 2 * t, P.tangent + w / 2 - t / 2, (a + b) / 2, z0), box(t, b - a, h - 2 * t, P.tangent - w / 2 + t / 2, (a + b) / 2, z0)]);
         add(pc, body, 'steel', 'Beam duct'); add(pc, box(w + 0.5, 0.12, h + 0.5, P.tangent, b + 0.06, z0), i === 0 ? 'blue' : 'steel2', 'Duct flange', V(0, 1, 0));
@@ -394,9 +397,12 @@
 
     // ---------- Cryostat and its thermal shield ----------
     {
-      const C = D.cryo, R1 = C.ri + C.t, W = { from: D.open.from - 6, to: D.open.to + 6 }, da = Math.asin((P.ductHalf + 0.02) / C.ri) / DEG;
-      const hole = (r, z, a) => { if (r < 13) return false; for (const k in KIND) { const [z0, z1] = P[k].duct; if (z > z0 - 0.02 && z < z1 + 0.02 && within(a, KIND[k].list, da)) return true; } return false; };
-      const edges = Object.values(KIND).flatMap((q) => q.list.flatMap((a) => [norm(a - da), norm(a + da)])), cuts = Object.keys(KIND).flatMap((k) => P[k].duct.flatMap((v, i) => [(r, z) => z - (v + (i ? 0.02 : -0.02))]));
+      const C = D.cryo, R1 = C.ri + C.t, W = { from: D.open.from - 6, to: D.open.to + 6 }, m = (r) => (r < 13.9 ? 0.2 : 0.02), da = (r) => Math.asin((P.ductHalf + m(r)) / C.ri) / DEG;
+      // The beam ducts cross the wall off to one side, because they aim beside the machine axis.
+      const NB = { list: P.nb.map((a) => a - 60 + Math.acos(P.tangent / C.ri) / DEG), da: 2.4, z: [0.55 - P.nbH / 2 - 0.12, 0.55 + P.nbH / 2 + 0.12] };
+      const hole = (r, z, a) => { if (r < 13) return false; if (z > NB.z[0] && z < NB.z[1] && within(a, NB.list, NB.da)) return true; for (const k in KIND) { const [z0, z1] = P[k].duct; if (z > z0 - m(r) && z < z1 + m(r) && within(a, KIND[k].list, da(r))) return true; } return false; };
+      const edges = [...Object.values(KIND).flatMap((q) => q.list.flatMap((a) => [13, 14].flatMap((r) => [norm(a - da(r)), norm(a + da(r))]))), ...NB.list.flatMap((a) => [norm(a - NB.da), norm(a + NB.da)])];
+      const cuts = [...Object.keys(KIND).flatMap((k) => P[k].duct.flatMap((v, i) => [0.02, 0.2].map((d) => (r, z) => z - (v + (i ? d : -d))))), ...NB.z.map((v) => (r, z) => z - v)];
       const parts = (f) => [[f(W.to, W.from + 360), 'back'], [f(W.from, W.to), 'front']];
       const wall = (p, t, holes, smoothIt = false) => parts((a, b) => shell(holes ? cutAt(p, cuts, false) : p, t, a, b, { closed: false, smooth: smoothIt, step: 5, edges: holes ? edges : [], hole: holes ? hole : null }));
       const ring = (r0, r1, z0, z1) => parts((a, b) => arc(box2(r0, r1, z0, z1), a, b - a, 5));
@@ -404,7 +410,7 @@
       const join = (...l) => [0, 1].map((i) => [merge(l.map((q) => q[i][0])), l[0][i][1]]);
       let pc = piece('cryostat', 'Base section', 0, V(0, 0, -24));
       both(pc, wall([[0.01, C.z0], [C.floorR, C.z0], [C.floorR, C.step], [R1, C.step], [R1, C.base]], C.t, false), 'cryo', 'Cryostat wall');
-      both(pc, join(ring(9.9, 11.5, C.step, -7.27), ring(R1, R1 + 0.3, C.base - 0.1, C.base)), 'steel2', 'Pedestal ring and flanges', V(0, 0, 2.5));
+      both(pc, join(ring(9.9, 11.5, C.step + C.t, -7.27), ring(R1, R1 + 0.3, C.base - 0.1, C.base)), 'steel2', 'Pedestal ring and flanges', V(0, 0, 2.5));
       pc = piece('cryostat', 'Lower cylinder', 0, V(0, 0, -17));
       both(pc, wall([[R1, C.base], [R1, C.mid]], C.t, true), 'cryo', 'Cryostat wall'); both(pc, join(ring(R1, R1 + 0.3, C.base, C.base + 0.1), ring(R1, R1 + 0.3, C.mid - 0.1, C.mid)), 'steel2', 'Pedestal ring and flanges');
       pc = piece('cryostat', 'Upper cylinder', 0, V(0, 0, 26));

@@ -41,5 +41,16 @@ for(const {id} of A.docs.PARTS){
   const r=A.screenRectOf(id);
   ok(inside(r,freeRect())&&(r.right-r.left)*(r.bottom-r.top)>4000,id+' piece is framed when inspected '+fmt(r));
 }
-A.endInspect();A.inspect('divertor',cas);await settle();
+// Pieces at mirrored angles keep their own links.
+A.inspect('tf',P('tf').find(p=>p.userData.label==='Coil at −10°'||p.userData.label==='Coil at -10°'));await settle();
+const mirror=A.iso.focus,coil=A.linkOf();A.endInspect();A.applyLink(coil);await settle();
+ok(mirror&&A.iso.focus===mirror,'a link to the coil at −10° opens that coil, not the one at 10°');
+// Every take-apart step takes something off the piece in view.
+A.endInspect();A.inspect('cs',P('cs')[0]);A.setApart(true);await settle();
+ok(/\/ 1$/.test((A.setStep(1),document.getElementById('stepLbl').textContent)),'a solenoid module has one step, its winding units');
+A.endInspect();A.homeView();await settle();
+const cam=[A.goal.az,A.goal.el].join();
+A.inspect('divertor',cas);A.setUnit(11);await settle();A.endInspect();await settle();
+ok([A.goal.az,A.goal.el].join()===cam,'leaving a PFU turns the camera back to the open side');
+A.inspect('divertor',cas);await settle();
 return out;
