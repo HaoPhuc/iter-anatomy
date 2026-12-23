@@ -94,7 +94,7 @@ ok(inside(h2, vis, 1) && inside(sh, vis, 1) && sh.top >= h2.bottom, `the title $
 // Sheets come from SUBMAP: every drawn sub-part must have one.
 ok(A.docs.PARTS.every((p) => A.piecesOf.get(p.id).every((pc) => pc.children.every((m) => !m.userData.sub || A.sheetKey(p.id, m.userData.sub)))), 'sub-parts find their sheets through SUBMAP');
 const rec = document.getElementById('record').textContent;
-ok(/Good to know/.test(rec) && /18 lower ports/.test(rec), 'the record shows its notes');
+ok(/Good to know/.test(rec) && /18 lower ports/.test(rec) && /44 openings/.test(rec), 'the record shows its notes and why the drawn count differs');
 
 // Links: the address holds the state; applying it again gives the same state.
 const link = location.hash;

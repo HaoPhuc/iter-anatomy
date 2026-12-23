@@ -203,3 +203,7 @@
  .blueprint #card.inspecting #toolbar{inset:26px 26px auto}
  .blueprint #card.inspecting .triad{top:calc(var(--bar-height) + 10px)}
 }
+/* The place line keeps clear of the overview drawing on its right. */
+.workbench #inspPanel[data-tab=machine] .machine-sub .maker{max-width:calc(100% - 158px)}
+/* Phone: stepper, take apart, ghost, sheets and Done fit on one row. */
+@media (max-width:480px){.workbench #isobar #gPieces button{padding-inline:4px;min-width:30px}.workbench #isobar #gPieces #bAll{min-width:3.2em}.workbench #isobar{gap:4px}}

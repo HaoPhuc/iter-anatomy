@@ -1452,7 +1452,7 @@ function openDialog(title,...content){
 function reference(){
  const box=el('article');
  box.append(el('h1','','ITER'),el('p','',DOCS.HEAD.place+'. Study reference only. Parts marked assumed are schematic. Separation sequences are illustrative unless they cite a source.'));
- for(const p of DOCS.PARTS)box.append(el('h2','',p.name),el('p','',p.what),specTable(p.specs),el('p','',p.know));
+ for(const p of DOCS.PARTS)box.append(el('h2','',p.name),el('p','',p.what),specTable(p.specs),el('p','',[p.know,p.countNote].filter(Boolean).join(' ')));
  for(const d of Object.values(DOCS.SUBDOCS))box.append(el('h3','',d.title),specTable(d.rows),el('p','',d.note));
  box.append(el('h2','','Sources'));
  for(const s of DOCS.SOURCES){const a=el('a','',s.id+' · '+s.title);a.href=s.url;box.append(a,el('p','',s.gives))}
@@ -1729,7 +1729,9 @@ function renderRecord() {
     if (!shown.length) box.append(el('p', '', 'Nothing differs on this piece.'));
     for (const [k, rows] of shown) { if (!iso.focus) box.append(el('p', '', k)); box.append(specTable(rows)); }
   }
-  if (p.know) { specs.append(el('h3', '', 'Good to know')); specs.append(withTerms(p.know, terms)); }
+  if (p.know || p.countNote) specs.append(el('h3', '', 'Good to know'));
+  if (p.know) specs.append(withTerms(p.know, terms));
+  if (p.countNote) specs.append(el('p', '', p.countNote));
   if (iso.part) {
     box.append(el('h3', '', 'Made of'));
     for (const [sub, count] of subsOf(id)) {
