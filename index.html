@@ -509,7 +509,7 @@ const FRAG_GHOST = /* glsl */`
     vec3 col = uGrey > 0.5 ? vec3(0.10, 0.12, 0.15) : uBlue > 0.5 ? vec3(0.86, 0.93, 1.0) : uHolo > 0.5 ? vec3(0.45, 0.72, 0.96) : vec3(0.62, 0.74, 0.88);
     gl_FragColor = vec4(col, uGhost * (0.24 + 0.76 * rim));
   }`;
-// WEST only. Replace the D-section and emission profile together for a new machine.
+// ITER: the D-section of machine.js. The emission profile is illustrative.
 function plasmaMaterial() {
   const { R, a, k, delta } = MachineGeometry.D.plasma;
   const profile = {
@@ -864,12 +864,15 @@ function insets() {
  return {l:0,r:0,t:Math.max(0,top.getBoundingClientRect().bottom-stageBox.top)+6,
  b:bar.hidden?Math.max(0,stageBox.bottom-$('navCluster').getBoundingClientRect().top)+6:($('statbar').offsetHeight+24)};
 }
+const ENCLOSURE=new Set(DOCS.VESSEL_VIEW?.parts||[]);
 function shownMesh(m){
  const pc=m.userData.piece,mode=m.userData.mode,id=m.userData.part;
  if(hiddenParts.has(id) && iso.part!==id)return false;
  if(iso.unit&&id!==UNIT.part)return false;
  if (iso.unit) return iso.focus===pc && mode==='unit';
  if(mode==='unit') return false;
+ if(mode==='inner'&&iso.part!==id)return false; // inside a closed part: drawn only when that part is inspected
+ if(state.explode&&!iso.part&&ENCLOSURE.has(id)&&state.select!==id)return false; // the cryostat would hide the spread-out machine
  if(id==='plasma' && (!state.plasma||state.explode||iso.part) && iso.part!=='plasma')return false;
  // A piece chosen by name comes back into the cutaway; a whole shell stays open, or it would hide what is inside.
  if (!iso.part && state.cut&&!state.explode && (mode==='front'||pc.userData.front) && state.selPiece!==pc)return false;
@@ -1079,7 +1082,7 @@ function setExplode(on,frame=true) {
   $('bCut').setAttribute('aria-pressed',String(state.cut&&!on));
   $('bExplode').setAttribute('aria-pressed', String(state.explode));
   $('spreadWrap').hidden = !state.explode;
-  announce(state.explode ? 'Exploded' : 'Assembled');
+  announce(state.explode ? 'Exploded, without the cryostat' : 'Assembled');
   // An explicit action may move the camera; once the user has turned the view, it stays where they put it.
   if (iso.part) frameIsolated(0.6); else if (frame&&homed) {frameParts(pieces,1.08);startGlide(.8)}
   dirty = true;
@@ -1158,6 +1161,7 @@ function setApart(on) {
 function setUnit(n){
  if(iso.part!==UNIT.part)return;
  if(n&&!iso.focus){const {dir}=basis(goal.az,goal.el);iso.focus=piecesOf.get(UNIT.part).reduce((a,b)=>a.userData.restBox.getCenter(new V3()).dot(dir)>b.userData.restBox.getCenter(new V3()).dot(dir)?a:b)}
+ if(n&&!iso.unit&&iso.focus){goal.az=iso.focus.userData.az+UNIT.az;goal.el=UNIT.el} // look along the torus at the cut face
  iso.unit=clamp(Math.round(n),0,UNIT.count);iso.apart=false;iso.step=null;
  for(const m of solids)if(m.userData.mode==='unit')m.rotation.z=dev.angleOf(iso.unit-1)*DEG;
  refreshPieces();refreshLit();renderIsobar();renderRecord();frameIsolated(.85);
@@ -1484,7 +1488,7 @@ function initWorkspace(){
   const i=items.indexOf(e.target);if(i<0)return;
   e.preventDefault();items[clamp(i+(e.key==='ArrowDown'?1:-1),0,items.length-1)].focus();
  });
- const heads=DOCS.HEADLINE.map(([part,key,label])=>[label,...partById.get(part).specs.find(r=>r[0]===key)]);
+ const heads=DOCS.HEADCARDS.map(([part,key,label])=>[label,...partById.get(part).specs.find(r=>r[0]===key)]);
  for(const id of new Set(heads.flatMap(h=>tagList(h[3])))){const a=chip(id);a.className='ref';a.textContent=id;$('kfRefs').append(a)}
  for(const [i,[label,,value,tag]] of heads.entries()){
   const [num,...unit]=value.split(' ');
