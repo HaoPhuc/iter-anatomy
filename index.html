@@ -311,15 +311,15 @@ const U = {
   uLight: { value: new V3(-0.42, 0.58, 0.7).normalize() },
   uFloor: { value: new THREE.Vector4() }, uPaper: { value: new THREE.Color() }, uCut: { value: new THREE.Color() },
   uInk: { value: new THREE.Color() }, uLitC: { value: new THREE.Color() },
-  uFlat: { value: 0 }, uFocus: { value: 0 }, uGhost: { value: 0.11 }, uDpr: { value: 1 },
+  uFlat: { value: 0 }, uFocus: { value: 0 }, uGhost: { value: 0.05 }, uDpr: { value: 1 },
   uTime: { value: 0 }, uBlue: { value: 0 }, uGrey: { value: 0 }, uHolo: { value: 0 },
   uScale: { value: S },
 };
 const THEMES = {
-  lab:       { name: 'Colour',    paper: '#12161d', cut: '#1d2430', ink: '#10131b', lit: '#ff9b46', flat: 0, ghost: 0.11, inkAlpha: 0.47, lineFar: 0.45, light: [-0.42, 0.58, 0.7] },
-  greyscale: { name: 'Greyscale', paper: '#ffffff', cut: '#dcdcda', ink: '#0e0e0e', lit: '#ff7a1a', flat: 0, ghost: 0.12, inkAlpha: 0.90, lineFar: 0.72, light: [-0.55, 0.6, 0.6] },
-  blueprint: { name: 'Blueprint', paper: '#1d4f8c', cut: '#2b5f9e', ink: '#eef4ff', lit: '#ff5a4a', flat: 1, ghost: 0.15, inkAlpha: 0.90, lineFar: 0.55, light: [-0.42, 0.58, 0.7] },
-  dark:      { name: 'Hologram',  paper: '#02060c', cut: '#040a14', ink: '#c8d6fa', lit: '#ff7a1a', flat: 0, ghost: 0.12, inkAlpha: 0.88, lineFar: 0.46, light: [-0.42, 0.58, 0.7] },
+  lab:       { name: 'Colour',    paper: '#12161d', cut: '#1d2430', ink: '#10131b', lit: '#ff9b46', flat: 0, ghost: 0.05, inkAlpha: 0.47, lineFar: 0.45, light: [-0.42, 0.58, 0.7] },
+  greyscale: { name: 'Greyscale', paper: '#ffffff', cut: '#dcdcda', ink: '#0e0e0e', lit: '#ff7a1a', flat: 0, ghost: 0.06, inkAlpha: 0.90, lineFar: 0.72, light: [-0.55, 0.6, 0.6] },
+  blueprint: { name: 'Blueprint', paper: '#1d4f8c', cut: '#2b5f9e', ink: '#eef4ff', lit: '#ff5a4a', flat: 1, ghost: 0.07, inkAlpha: 0.90, lineFar: 0.55, light: [-0.42, 0.58, 0.7] },
+  dark:      { name: 'Hologram',  paper: '#02060c', cut: '#040a14', ink: '#c8d6fa', lit: '#ff7a1a', flat: 0, ghost: 0.055, inkAlpha: 0.88, lineFar: 0.46, light: [-0.42, 0.58, 0.7] },
 };
 const SHIPPED = document.documentElement.dataset.themes.split(/\s+/).filter((n) => THEMES[n]);
 $('theme').replaceChildren(...SHIPPED.map((n) => { const o = el('option', '', THEMES[n].name); o.value = n; return o; }));
@@ -614,6 +614,7 @@ function perMesh(r, s, c, g, material) {
 }
 const solids = [];
 const FINE = new Set(['bolt']); // fasteners only clutter the ghost
+const LANDMARK = new Set(['vessel', 'tf', 'cs']); // the ghost shows these and the inspected part's own pieces: all of ITER at once is fog
 let nextId = 0;
 function register(mesh, tone, o) {
   // Alpha holds the low byte, blue holds the high bits and highlight level.
@@ -2015,7 +2016,7 @@ function draw() {
   // The colour pass: the solid parts in their materials, the context as an x-ray ghost without its fasteners.
   for (const m of solids) {
     const pc = m.userData.piece;
-    m.visible = shownMesh(m) && pc.visible && !(pc.userData.ghost && FINE.has(m.userData.tone));
+    m.visible = shownMesh(m) && pc.visible && !(pc.userData.ghost && (FINE.has(m.userData.tone) || !(LANDMARK.has(m.userData.part) || m.userData.part === iso.part)));
     m.material = pc.userData.ghost ? GHOST : m.userData.colorMat;
   }
   renderer.setRenderTarget(rtColor); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(scene, camera);
