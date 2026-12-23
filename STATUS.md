@@ -1,26 +1,29 @@
 # Status (read first when resuming)
 
 Folder `iter-anatomy`, own local git repo, preview port 5201. No push, no publish. Other project folders are read-only.
-Scratch: `C:\Users\huynh\AppData\Local\Temp\claude\s\646466167000\scratchpad` (`src/` = downloaded public ITER PDFs and .txt).
 
 ## Done
-- Workbench copied; `index.html` ported to ITER (metres, D-coil logo, icon, overview art, cutaway start, run guide, `UNIT` mode).
-- `kit.js`: geometry kit (shell, arc, prism, dring, bar, duct, rod), volumes and normals tested.
-- `research/BRIEF.md`; three research agents write `research/{magnets,vessel-cryostat,invessel-heating-plasma}.md`.
+- Research with sources in `research/`; geometry in `machine.js` (one table `D`), evidence in `data.js`, helpers in `kit.js`.
+- Full, cutaway, exploded, inspect, take-apart and PFU views; four themes; phone layout.
+- Independent review of numbers, geometry and code; its findings are fixed.
+- `hub/`: `hub-entry.json` and transparent renders (`node hub/render.mjs`).
 
-## Next
-1. When research is in: write `machine.js` (geometry from one table `D`) and `data.js` (evidence) to the contract below.
-2. `index.html`: add `<script src="kit.js">` before `machine.js`; retune `plasmaMaterial()` (comment still says WEST).
-3. Adapt checks: `iter.js` (was west.js), `smoke.js`, `workspace.js`, `phone.js`, `plasma.js`, `vessel.js`, `smoke.json`, `offline.json`, `pack.mjs`.
-4. Independent reviewer agent; fixes; `hub/` (entry + renders, copy approach of `fusion-anatomy-hub/scripts/render-devices.mjs`); README, AGENTS; commit.
+## Open
+- `README.md` is still the text of the starter (WEST). `AGENTS.md` and `CLAUDE.md` are missing. Writing them waits for the user's approval.
+- The user decides about a GitHub repo and publication. The hub integration belongs to another session.
+
+## Small known overlaps in the drawing
+Lower port stubs with the in-wall shielding, TF ring flanges with the coil case, blanket supports with the shield blocks. They are joins without modelled cut-outs.
 
 ## Contract between machine.js, data.js and index.html
-- `MachineGeometry.build(THREE, paint)` returns `{ root, pieces, angleOf(j), unit }` with
-  `unit = { part:'divertor', count, home, note, subs:[subs seen in the PFU view], only:[subs seen only there] }`.
-- `MachineGeometry.D` has `plasma{R,a,k,delta}`, `tf{n,a0,outer,inner}` ([r,z] points), `pf{name:{r,z,w,h}}`, `cs{ri,ro,z0,z1}`.
-- Mesh `mode`: `front` (hidden in Cutaway), `array` (rows you can pick for the PFU view; `perUnit`), `unit` (PFU view only).
-- Cutaway opens a wedge round azimuth -58° (the home camera), wider for outer layers than for inner ones.
-- `MACHINE_DOCS` also has `HEAD{place,about,tags}` and `HEADLINE[[part,specLabel,cardLabel] x4]`; VESSEL_VIEW = cryostat + cryostat thermal shield.
-- Parts: plasma, blanket, divertor, ivc (in-vessel coils) | vessel, ports, vvts (vessel thermal shield), cryopumps |
-  tf, pf, cs, cc (correction coils), pcr (pre-compression rings) | cryostat, cts (cryostat thermal shield) | heating.
-- Neutral beam injectors are drawn only as their duct at the cryostat; the injectors go in NOT_DRAWN.
+- `MachineGeometry.build(THREE, paint)` returns `{ root, pieces, angleOf(j), unit }`. `unit` describes the plasma-facing unit (PFU) view of the divertor.
+- `MachineGeometry.D` holds every dimension that is drawn, with its source in a comment. The overview drawing reads `plasma`, `tf`, `pf` and `cs` from it.
+- Mesh `mode`: `front` and `back` (the front is hidden in the cutaway), `array` (rows you can pick for the PFU view), `unit` (PFU view only), `inner` (only when its own part is inspected).
+- Frame: metres, z = 0 at the TF mid-plane, cutaway wedge from -120° to 0°.
+- Parts: plasma, blanket, divertor, ivc | vessel, ports, vvts, cryopumps | tf, pf, cs, cc, pcr | cryostat, cts | heating.
+
+## Checks (one browser run at a time)
+- `node checks/check-data.mjs data.js --cite-file index.html --release`
+- `node checks/check.mjs . checks/smoke.json out/smoke` (about 1 minute)
+- `node checks/pack.mjs`, then `node checks/check.mjs . checks/offline.json out/offline` (tests the packed `ITER.html`, which git ignores)
+- `CHECK_FLAGS="--use-angle=d3d11"` makes the browser use the graphics card.
