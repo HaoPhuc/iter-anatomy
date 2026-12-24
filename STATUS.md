@@ -5,7 +5,7 @@ Folder `iter-anatomy`, own git repo, preview port 5201. The default branch is pu
 ## Done
 - Research with sources in `research/`; geometry in `machine.js` (one table `D`), evidence in `data.js`, helpers in `kit.js`.
 - Full, cutaway, exploded, inspect, take-apart and PFU views; four themes; phone layout.
-- Shared hub features on branch `feature-parity`: inspection bar and sheets, Lawson tab, Install view. `checks/parity.json` tests them. Not merged or pushed.
+- Shared hub features: inspection bar and sheets, Lawson tab, Install view. `checks/parity.json` tests them.
 - Independent review of numbers, geometry and code; its findings are fixed.
 - `README.md`, `AGENTS.md`, `CLAUDE.md`.
 - `hub/`: `hub-entry.json` and transparent renders (`node hub/render.mjs`).
@@ -13,7 +13,7 @@ Folder `iter-anatomy`, own git repo, preview port 5201. The default branch is pu
 ## Open
 - Older commits hold a local path in `STATUS.md` and `research/BRIEF.md`, and those commits are public. The user decides whether to rewrite the history.
 - The full (not quick) theme and size matrix has not been run.
-- The user decides when to merge `feature-parity`. The hub integration belongs to another session.
+- The hub integration belongs to another session.
 
 ## Small known overlaps in the drawing
 Lower port stubs with the in-wall shielding, TF ring flanges with the coil case, blanket supports with the shield blocks. They are joins without modelled cut-outs.
