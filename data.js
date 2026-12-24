@@ -44,8 +44,9 @@
     ['S38', 'Port plugs', 'US ITER port integration fact sheet', 'US ITER', 'https://usiter.ornl.gov/wp-content/uploads/2026/05/PORT-Fact-Sheet-Port-Integration-2026-May.pdf', '2026-05', 'Mass limits of upper and equatorial port plugs.'],
     ['S39', 'Largest PF coil', 'Europe delivers ITER’s final Poloidal Field coil', 'Fusion for Energy', 'https://fusionforenergy.europa.eu/news/europe-delivers-iters-final-poloidal-field-magnet/', '2024', 'Diameter and mass of PF3.'],
     ['S40', 'Baseline briefing', 'Baseline press conference summary', IO, 'https://iter.org/sites/default/files/media/2024-07/baseline_press_conference_summary_july-2024_b.pdf', '2024-07', 'Dates of the operating phases.'],
+    ['S41', 'Lawson data', 'Continuing progress toward fusion energy breakeven and gain as measured against the Lawson criteria', 'S. E. Wurzel and S. C. Hsu', 'https://arxiv.org/abs/2505.03834', '2025', 'Projected values for ITER and values reached by earlier machines, Tables I and II.', '2026-12-24'],
   ];
-  const SOURCES = src.map(([id, short, title, who, url, date, gives]) => ({ id, short, title, who, url, date, gives, accessed: read }));
+  const SOURCES = src.map(([id, short, title, who, url, date, gives, accessed = read]) => ({ id, short, title, who, url, date, gives, accessed }));
   const GROUPS = [{ id: 'inside', name: 'Plasma and in-vessel' }, { id: 'boundary', name: 'Vacuum vessel' }, { id: 'field', name: 'Magnets' }, { id: 'outside', name: 'Cryostat and heating' }];
   const a = 'assumed', d = 'derived', u = 'awaiting', ph = 'photo';
   const PARTS = [], SUBMAP = {}, SUBDOCS = {};
@@ -55,7 +56,7 @@
   // ---------- Plasma and in-vessel ----------
   part('plasma', 'Plasma', 'inside', 1, '#f6509e', 'The plasma is the burning core of the machine. ITER is built to release ten times more fusion power than the heating power put into it.', [
     ['Major radius', '6.2 m', 'S5'], ['Minor radius', '2.0 m', 'S5'], ['Elongation at the edge', '1.85', ['S5', 'S6']], ['Triangularity at the edge', '0.48 to 0.49', ['S5', 'S6']],
-    ['Plasma current', '15 MA', ['S5', 'S26']], ['Field at 6.2 m', '5.3 T', ['S5', 'S26']], ['Volume, 2001', '831 to 837 m³', ['S5', 'S6']], ['Goal', '500 MW at Q ≥ 10 for 300 s or more', 'S26'], ['Deuterium–tritium start', '2039, planned', 'S40'], ['Glow colour', 'Pink, as an illustration', a],
+    ['Plasma current', '15 MA', ['S5', 'S26']], ['Field at 6.2 m', '5.3 T', ['S5', 'S26']], ['Volume, 2001', '831 to 837 m³', ['S5', 'S6']], ['Goal', '500 MW at Q ≥ 10 for 300 s or more', 'S26'], ['Projected triple product', '7.4 × 10²¹ keV s m⁻³ at 20 keV', 'S41'], ['Deuterium–tritium start', '2039, planned', 'S40'], ['Glow colour', 'Pink, as an illustration', a],
   ], 'No plasma has been made in ITER yet. Research operation is planned from 2034. The drawn shape is a smooth D with the published numbers, so the sharp X-point is missing.', 'spec');
   sheet('plasma', 'Plasma boundary', [['Aspect ratio', '6.2 ÷ 2.0 = 3.1', d], ['Drawn height', '2 × 2.0 m × 1.85 = 7.4 m', d], ['Drawn volume', '842 m³', d], ['X-point, 2001 figure', 'R 5.07 m, 3.37 m below mid-plane', [ph, 'S5']]], 'The height of the plasma centre, 0.3 m above the coil mid-plane, was read off the 2001 cross-section.');
 
@@ -275,5 +276,25 @@
   const HEADCARDS = [['plasma', 'Major radius', 'Major radius'], ['plasma', 'Plasma current', 'Plasma current'], ['tf', 'Peak field at the conductor', 'TF coil peak field'], ['cryostat', 'Size', 'Cryostat']];
   // Words people type that the page does not use.
   const ALIASES = { tf: 'TF toroidal coil magnet', pf: 'PF poloidal ring coil magnet', cs: 'CS solenoid magnet', cc: 'CC magnet', pcr: 'PCR', divertor: 'PFU plasma-facing unit exhaust', blanket: 'FW first wall', vessel: 'VV', heating: 'ECRH ICRH NBI EC IC NB antenna', ivc: 'ELM VS coil', vvts: 'VVTS', cts: 'CTS', cryopumps: 'vacuum pump' };
-  root.MACHINE_DOCS = { ALIASES, VESSEL_VIEW, HEAD, HEADCARDS, SOURCES, GROUPS, PARTS, JOINS, ORDER, SUBMAP, SUBDOCS, GLOSSARY, NOT_DRAWN };
+  // Triple product at the centre of the plasma against ion temperature. ITER's point is a projection.
+  const LAWSON = {
+    lead: 'A power plant needs hot, dense plasma that keeps its heat. The chart combines the three in one number, the triple product. ITER has not run yet, so its point is a projection.',
+    t: [.1, 100], n: [1e16, 1e23],
+    // Checked with the Bosch and Hale D-T reactivity: 12 T² / (<σv> E_alpha - 4 C_B √T), clean uniform plasma, equal temperatures.
+    curve: { name: 'Ignition line, D-T', label: ['D-T ignition', 1.9, 2.4e22], what: 'Our own calculation for a clean, uniform plasma. Lowest at 3.0 × 10²¹ near 14 keV', tag: d,
+      points: [[4.6, 3.64e22], [5, 1.64e22], [6, 7.55e21], [7, 5.26e21], [8, 4.24e21], [10, 3.35e21], [12, 3.04e21], [14, 2.95e21], [17, 3.04e21], [20, 3.28e21], [25, 3.9e21], [30, 4.74e21], [40, 7.03e21], [50, 1.02e22], [70, 1.94e22], [100, 4.22e22]] },
+    points: [
+      { name: 'ITER', label: 'ITER, projected', what: 'projected for 2039, not achieved', t: 20, n: 7.4e21, tag: 'S41', kind: 'own', projected: true, at: [0, -16, 'middle'] },
+      { name: 'JET', what: '1991, tokamak', t: 18.6, n: 6.1e20, tag: 'S41', kind: 'ref', at: [-9, 4, 'end'] },
+      { name: 'TFTR', what: '1995, tokamak', t: 43, n: 7.9e20, tag: 'S41', kind: 'ref', at: [0, 17, 'middle'] },
+      { name: 'W7-X', what: '2017, stellarator', t: 3.5, n: 6.2e19, tag: 'S41', kind: 'ref' },
+      { name: 'T-3', what: '1969, early tokamak', t: .3, n: 2.0e16, tag: 'S41', kind: 'ref' },
+    ],
+    notes: [
+      ['ITER’s point uses projected values: an ion temperature of 20 keV, a density of 1 × 10²⁰ m⁻³ and an energy confinement time of 3.7 s.', ['S41']],
+      ['The point lies above our ignition line, but ITER is not designed to ignite. It is the projected peak, and the line leaves out impurities and profiles. The source gives ITER a range, and its lower end is the goal of ten times more fusion power than heating power.', ['S41', 'S26']],
+      ['The first operation with deuterium and tritium is planned for 2039.', ['S40']],
+    ],
+  };
+  root.MACHINE_DOCS = { LAWSON, ALIASES, VESSEL_VIEW, HEAD, HEADCARDS, SOURCES, GROUPS, PARTS, JOINS, ORDER, SUBMAP, SUBDOCS, GLOSSARY, NOT_DRAWN };
 })(globalThis);
