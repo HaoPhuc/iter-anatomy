@@ -242,3 +242,16 @@ dialog header{display:flex;align-items:center;justify-content:space-between;font
 @media(max-width:1100px){#install .tw td,#install .tw th{padding-inline:6px}}
 @media(max-width:600px){#install .is-sheet .tw{font-size:12px}#install .tw :is(td,th){padding-inline:4px}}
 #inspBody .lawson .halo{fill:none;stroke:var(--hi);stroke-width:1.4;stroke-dasharray:3 2.5}
+/* Install */
+.inst-j{overflow-wrap:anywhere}
+#instDoc .tw{overflow-x:auto}
+#instDoc [data-kit] table{min-width:655px}
+#instDoc [data-kit] th:first-child{width:15%}
+#instDoc [data-kit] :is(th,td):nth-child(5){white-space:nowrap;min-width:42px}
+#instDoc [data-kit] :is(th,td):nth-child(3){width:44%;overflow-wrap:break-word}
+#instDoc [data-kit] td:last-child{white-space:nowrap}
+#instDoc .mono{white-space:normal}
+@media print{
+ @page{background:white}
+ html.inst-open,html.inst-open body{color-scheme:light!important;background-color:white!important}
+}

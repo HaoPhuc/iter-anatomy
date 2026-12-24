@@ -24,12 +24,25 @@ Hand input downloads MediaPipe and processes the camera locally. Voice input use
 | Plasma on or off | `P` in the cutaway |
 | Explode, spread | `E`, then `[` and `]` |
 | Previous or next piece | `,` and `.` while inspecting |
-| Take apart | `T` while inspecting |
+| Take apart | `T` while inspecting. **All** and its arrows step through the sub-parts. |
+| Turn to see | Appears when the sub-parts hide one another |
+| Keep a sheet | Click a sub-part. Drag the sheet's heading to move it. |
+| Sheets on or off, tidy | `S`, `L` |
+| Zoom to a sub-part | `Z`, or double-click it |
 | Ghost of the machine | `G` while inspecting |
 | Go back | `Esc` one level, `Backspace` to the previous part |
+| Magnifier on touch | Hold a finger still, slide to aim, release to select |
 | Share a view | Copy link |
 
-To look inside a plasma-facing unit (PFU), inspect the divertor and choose **Inside a PFU**. The cube menu changes the theme: Colour, Greyscale, Blueprint or Hologram. On a phone, scroll down for the part record and tap **Diagram** to return.
+To look inside a plasma-facing unit (PFU), inspect the divertor and choose **Inside a PFU**. The cube menu changes the theme: Colour, Greyscale, Blueprint or Hologram. On a phone, **•••** holds the other inspection tools, and kept sheets open in a drawer under the model. Scroll down for the part record and tap **Diagram** to return.
+
+### Lawson chart
+
+The **Lawson** tab plots the triple product against ion temperature. ITER has not run, so its point is a projection and is labelled so on the chart. The other points are values reached by earlier machines, from the same source (S41). The ignition line is our own calculation for a clean, uniform plasma. ITER's point is a projected peak, so its place above that line does not mean that ITER will ignite.
+
+### Install
+
+**Install** lists 24 interfaces whose connecting piece is drawn, such as ring coil clamps, gravity supports and port bellows. Quantities are counts from the model. Seals, fasteners, torques and other unknown values read "Awaiting owner data". Rails, brackets and correction coil clamps are not drawn, so they are not listed. You can select interfaces, print them or save them as CSV. These sheets are not installation instructions.
 
 ## Evidence
 
@@ -37,11 +50,11 @@ Every value on the page has a tag.
 
 | Tag | Meaning |
 | --- | --- |
-| Published · S1 to S40 | Read on that source. The tag opens it. |
+| Published · S1 to S41 | Read on that source. The tag opens it. |
 | Read off a drawing | Read by eye off a published drawing or photo. Approximate. |
 | Derived | Worked out from tagged values |
 | Assumed | Picked for the drawing. The real part may differ. |
-| No open source found | A gap. No number is given. |
+| No open source found | A gap. No number is given. In Install such a value reads "Awaiting owner data". |
 
 Shapes come mostly from the published 2001 design and were checked against current sizes. Values from that design carry the year 2001. Later design changes may not show.
 
@@ -93,12 +106,13 @@ Use Node 18 or newer with Chrome, Chromium or Edge. Run one browser check at a t
 ```sh
 node checks/check-data.mjs data.js --cite-file index.html --release
 node checks/check.mjs . checks/smoke.json out/smoke
+node checks/check.mjs . checks/parity.json out/parity
 
 node checks/pack.mjs
 node checks/check.mjs . checks/offline.json out/offline
 ```
 
-`pack.mjs` writes `ITER.html`, the whole page in one file. Git ignores it.
+The parity check tests the features that every machine in the hub shares. `pack.mjs` writes `ITER.html`, the whole page in one file. Git ignores it.
 
 The theme and window size matrix, in PowerShell 7 or a POSIX shell:
 

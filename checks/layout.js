@@ -4,7 +4,10 @@ const vw = innerWidth, vh = innerHeight, cv = document.querySelector('canvas').g
 ok(document.documentElement.scrollWidth <= vw, `no sideways scroll at ${vw}×${vh}`);
 // Give the machine the screen: the view, and the part of it nothing covers, keep most of the window on any size.
 ok(cv.width * cv.height >= 0.45 * vw * vh, `the view keeps ${Math.round((100 * cv.width * cv.height) / (vw * vh))}% of the window`);
-ok((fr.right - fr.left) * (fr.bottom - fr.top) >= 0.4 * vw * vh, `the free view keeps ${Math.round((100 * (fr.right - fr.left) * (fr.bottom - fr.top)) / (vw * vh))}% of the window`);
+// Kept sheets stand beside the machine on a wide window and may take a little more. S hides them.
+const beside = A.insets().r > 0, least = beside ? 0.35 : 0.4;
+ok((fr.right - fr.left) * (fr.bottom - fr.top) >= least * vw * vh, `the free view keeps ${Math.round((100 * (fr.right - fr.left) * (fr.bottom - fr.top)) / (vw * vh))}% of the window${beside ? ' beside open sheets' : ''}`);
+if (beside) ok((cv.right - fr.left) * (fr.bottom - fr.top) >= 0.4 * vw * vh, 'without the sheets the free view keeps 40% or more');
 const controls = [...document.querySelectorAll('button, select, input, a[href]')].filter((e) => e.offsetParent && shown(e) && !e.closest('.skip'));
 if (matchMedia('(pointer: coarse)').matches) {
   const small = controls.filter((e) => e.getBoundingClientRect().height < 44);

@@ -49,7 +49,7 @@ const mirror=A.iso.focus,coil=A.linkOf();A.endInspect();A.applyLink(coil);await 
 ok(mirror&&A.iso.focus===mirror,'a link to the coil at −10° opens that coil, not the one at 10°');
 // Every take-apart step takes something off the piece in view.
 A.endInspect();A.inspect('cs',P('cs')[0]);A.setApart(true);await settle();
-ok(/\/ 1$/.test((A.setStep(1),document.getElementById('stepLbl').textContent)),'a solenoid module has one step, its winding units');
+ok(/\/ 1$/.test((A.setStep(1),document.getElementById('bSteps').textContent)),'a solenoid module has one step, its winding units');
 A.endInspect();A.homeView();await settle();
 const cam=[A.goal.az,A.goal.el].join();
 A.inspect('divertor',cas);A.setUnit(11);await settle();A.endInspect();await settle();

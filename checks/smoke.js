@@ -87,10 +87,11 @@ const ln = document.getElementById('leader');
 ok(ln.getAttribute('visibility') === 'visible', 'a kept sheet gets one leader line once the view is still');
 const end = [+ln.getAttribute('x2'), +ln.getAttribute('y2')], hit = A.pickAt(end[0], end[1]);
 ok(hit && hit.sub === 'Port plug', `the leader ends on the sub-part itself (${hit ? hit.sub : 'nothing'})`);
-// The record's title and the kept sheet's header are both in view after the panel scrolled to the sheet.
-const pr = document.getElementById('inspBody').getBoundingClientRect(), vis = { left: pr.left, right: pr.right, top: Math.max(pr.top, 0), bottom: Math.min(pr.bottom, innerHeight) };
-const h2 = document.querySelector('#record h2').getBoundingClientRect(), sh = document.querySelector('.sheet header').getBoundingClientRect();
-ok(inside(h2, vis, 1) && inside(sh, vis, 1) && sh.top >= h2.bottom, `the title ${fmt(h2)} and the sheet's header ${fmt(sh)} are in view, not under each other`);
+// The record's title stays in view in the panel, and the kept sheet stands beside the model, inside the view.
+const box = (e) => { const r = e.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top, bottom: r.bottom }; };
+const pr = box(document.getElementById('inspBody')), vr = box(document.getElementById('card'));
+const h2 = box(document.querySelector('#record h2')), sh = box(document.querySelector('.sheet header'));
+ok(inside(h2, pr, 1) && inside(sh, vr, 1), `the record title ${fmt(h2)} and the sheet's header ${fmt(sh)} are in view`);
 // Sheets come from SUBMAP: every drawn sub-part must have one.
 ok(A.docs.PARTS.every((p) => A.piecesOf.get(p.id).every((pc) => pc.children.every((m) => !m.userData.sub || A.sheetKey(p.id, m.userData.sub)))), 'sub-parts find their sheets through SUBMAP');
 const rec = document.getElementById('record').textContent;

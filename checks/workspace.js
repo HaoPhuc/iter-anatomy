@@ -40,9 +40,30 @@ ok(A.goal.el===0&&A.goal.az===-90,'camera dock sets a front view');
 click('bHome');click('bPanels');await settle();
 ok(!by('openInsp').hidden,'inspector can be folded and reopened');
 click('openInsp');click('tsInstall');
-ok(by('dialog').open && by('contents').textContent.includes('illustrative'),'Install opens a study reference');
-click('closeDialog');click('tRun');[...by('inspBody').querySelectorAll('button.primary')].find(b=>b.textContent==='Look inside a PFU').click();await settle();
+ok(!by('dialog').open && !by('install').hidden && /schematic/.test(by('instNote').textContent),'Install opens in the study area and says the joints are schematic');
+// Every quantity is a count from the model.
+const joint=(id)=>A.installJoints.find(j=>j.id===id),qty=(id,t)=>joint(id)?.kit.find(k=>k.title===t)?.qty;
+ok(qty('clamp-pf1','Clamp')===9&&qty('clamp-pf2','Clamp')===18,'ring coil clamps are counted per coil: 9 and 18');
+ok(qty('panel-shield-blocks-to-vessel','Flexible support')===4*qty('panel-shield-blocks-to-vessel','Shield block'),'four flexible supports per shield block');
+const flanges=A.piecesOf.get('tf').reduce((n,p)=>n+p.userData.items['Ring flanges'],0);
+ok(qty('ring-upper-rings','Coil flange')+qty('ring-lower-rings','Coil flange')===flanges,'the two ring sets share the '+flanges+' drawn coil flanges');
+ok(A.installJoints.every(j=>j.kit.every(k=>k.qty>0&&A.docs.SUBDOCS[k.doc])&&j.gaps.length),'every joint has a drawn kit, its sheets and its open questions');
+click('instNone');ok(A.install.pick.size===0&&/Tick joints/.test(by('instDoc').textContent),'Clear empties the kit');
+click('instAll');A.openJoint('clamp-pf3');
+ok(/Awaiting owner data/.test(by('instDoc').textContent)&&A.linkOf().startsWith('#install=clamp-pf3'),'a joint sheet lists what is missing and has its own link');
+A.buildPack();ok(by('instPack').querySelectorAll('.is-sheet').length===A.installJoints.length+1,'the print pack holds the kit and a sheet for each joint');by('instPack').replaceChildren();
+[...by('instDoc').querySelectorAll('button')].find(b=>/3D view/.test(b.textContent)).click();await settle();
+ok(by('install').hidden&&A.iso.part==='pf'&&A.iso.focus.userData.label==='PF3'&&A.iso.pins.includes('Clamps'),'Show in the 3D view opens the coil with its clamps');
+A.endInspect();
+// The Lawson chart marks ITER as a projection on the chart itself.
+click('tChart');await settle();
+ok([...document.querySelectorAll('svg.lawson text.own')].some(t=>/projected/.test(t.textContent)),'the ITER point is labelled as projected on the chart');
+click('tMachine');click('tRun');[...by('inspBody').querySelectorAll('button.primary')].find(b=>b.textContent==='Look inside a PFU').click();await settle();
 ok(A.iso.part==='divertor' && A.iso.unit===11 && by('record').isConnected,'Run guide reaches the PFU section');
 click('bSheets');A.keep('Cooling tube');await settle();
-ok(document.querySelector('#record .sheet')?.offsetWidth>0,'keeping a sheet brings the sheet back into view');
+ok(document.querySelector('#hud .sheet')?.offsetWidth>0,'keeping a sheet brings the sheet back into view');
+// Show me frames one sub-part. One that is drawn only outside the PFU view leaves that view.
+const z=A.goal.zoom;A.showMe('Cooling tube');await settle();ok(A.goal.zoom!==z&&A.linkOf().includes('show=cooling-tube'),'Show me frames the cooling tube and is part of the link');
+A.showMe('Cassette body');await settle();ok(A.iso.unit===0&&A.iso.pins.includes('Cassette body'),'Show me on the cassette body leaves the PFU view');
+A.back();ok(A.iso.part==='divertor'&&!A.linkOf().includes('show='),'Esc returns to the whole piece');A.endInspect();await settle();
 return out;
